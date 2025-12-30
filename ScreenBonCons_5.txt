@@ -1,0 +1,195 @@
+Screens:
+  ScreenBonCons_5:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =
+        If(NumeroART ="", UpdateContext({ShowPop_ArtRequis: true}),  UpdateContext({ShowPop_ArtRequis: false}) );
+        // UpdateContext({ShowPop_ArtRequis: false});;
+
+        UpdateContext({RequiredART: NumeroART});UpdateContext({ShowPop_ArtRequis:IsBlank(NumeroART)});
+        If(IsBlank(NumeroART)=false, UpdateContext({Tmp_RefART: NumeroART})  && Lbl_RefART.DisplayMode.View, UpdateContext({Tmp_RefART:""}) && Lbl_RefART.DisplayMode.Edit);
+        //Collection_ART;;
+        //Collection_ART;;
+        UpdateContext({ClickBackToHome: 0})
+
+    Children:
+      - ButtonValider_permis_29:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            BasePaletteColor: =RGBA(141, 229, 250, 1)
+            BorderColor: =RGBA(0, 81, 100, 1)
+            BorderRadius: =200
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            DisplayMode: =If(CountRows(Filter(Coll_Transfert, !IsBlank(Nomprenant_BonCons))) = 0, DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =99
+            Icon: ="Checkmark"
+            IconStyle: ='ButtonCanvas.IconStyle'.Filled
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: "=UpdateContext({ClickValidation: ClickValidation + 1});\nUpdateContext({CorpMail: \"<h2> Tranfert du Bon de consignation éffectué</h2>\n  <p><b><strong>N° Bon de consignation :</strong></b>\" &RandomPermisBonCons& \"</p>\n   <p><b><strong>N° Permis de travail associé :</strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).IDPtr_Associe & \" </p>\n   <p><b><strong>Description des travaux: </strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).DescriptifTravaux_BonCons & \"</p>\n  <p><b><strong>Localisation: </strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).LieuTravaux_BonCons & \"</p>\n  <p><b><strong>Date de début des travaux: </strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).DateDebut_BonCons & \"</p>\n  <p><b><strong>A : </strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).HeurPrevue_BonCons &\" </p>\n  <p><b><strong>MOC : </strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).Consignation_BonCons & \"</p>\n  <p><b><strong>Coordinateur de consignation cédant : </strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).NomCoord_Cons & \"</p>\n  <p><b><strong>Chargé de consignation prenant : </strong></b>\" & LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).NomCharg_ConsElec & \"</p>\n  <p><b><strong>Signatures :</strong></b></p>\n  <table style='width:100%; border:none;'>\n    <tr>\n    <td style='text-align:center;'>\n        <p><b>CC Cédant</b></p>\n        <img src='\" &LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).Base64SignCoord_Cons & \"' style='width:300px;' />\n      </td>\n      <td style='text-align:center;'>\n        <p><b>CC Prenant</b></p>\n        <img src='\" &LookUp(Collection_BonCons, IDPermis_BonCons= RandomPermisBonCons).Base64SignCharg_ConsElec & \"' style='width:300px;' />\n      </td>\n    </tr>\n  </table>\"});\nIf(\n    ClickValidation < 2,\n    Notify(\n        \" Cliquer une seconde fois pour confirmer \",\n        NotificationType.Warning,\n        1000\n    )\n);\n\nIf(\n    ClickValidation = 2,\n    Office365Outlook.SendEmailV2(User().Email, \"N° \"&RandomPermisBonCons,CorpMail, {Cc: User().Email}\n));\n\nIf(\n    ClickValidation = 2,\n    ForAll(\n        Coll_Transfert,\n        Patch(\n            'Bon de consignation',LookUp( 'Bon de consignation', IDPermis_BonCons = PermisAcloturer),{ NomCedant_BonCons: ThisRecord.Nomcedant_BonCons, NomPrenant_BonCons: ThisRecord.Nomprenant_BonCons, SignCedant: ThisRecord.SignCedant, SignPrenant: ThisRecord.SignPrenant, DateTransfert_BonCons: ThisRecord.DateHeure_BonCons }\n        )  )\n)\n ;\n\nIf(\n    ClickValidation = 2,\n    Notify(\n        \"Transfert de consignation effectué\",\n        NotificationType.Success\n    )\n);\n\nIf(\n    ClickValidation = 2,\n    \n        Navigate(Home)\n    \n);\n"
+            Text: ="Valider & Enregistrer"
+            Width: =265
+            X: =495
+            Y: =1070
+      - RectQuickActionBar1_43:
+          Control: Rectangle@2.3.0
+          Group: Group2_41
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_48:
+          Control: Text@0.0.51
+          Group: Group2_41
+          Properties:
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Image5_43:
+          Control: Image@2.2.3
+          Group: Group2_41
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =121.46
+            Image: =R
+            Width: =150
+      - Icon1_109:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_41
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(15, 108, 189, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_40:
+          Control: Label@2.5.1
+          Group: Group2_41
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: ="BON DE COSIGNATION"
+            Width: =271
+            X: =178
+      - Icon1_110:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_41
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(15, 108, 189, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478
+      - Label7_42:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPTR
+            Width: =271
+            X: =497
+      - Section1_40:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(15, 108, 189, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =44.09
+            Size: =26.99
+            Text: |-
+              ="SECTION 3: SECTION TRANSFERT DE RESPONSABILITÉ"
+            Width: =768
+            Y: =90.87
+      - TextCanvas2_29:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(180, 214, 250, 1)
+            Height: =52
+            Size: =29
+            Text: ="Mode opératoire de consignation à utiliser"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =768
+            Y: =134
+      - Btn_home_41:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: |-
+              =
+
+               Back(ScreenTransition.UnCover)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - ButtonValider_permis_35:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |-
+              =Reset(Lbl_Updt_Sign_4);
+              UpdateContext({TmpText: "CHARGE DE TRAVAUX", ShowPop4: true});
+              Reset(Lbl_Updt_Nom_1)
+            Text: ="CC Prenant"
+            Width: =458
+            X: =138
+            Y: =499
+      - ButtonValider_permis_36:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |-
+              =Reset(Lbl_Updt_Sign_4);
+              UpdateContext({TmpText: "EXPLOITANT", ShowPop4: true});
+              Reset(Lbl_Updt_Nom_1)
+            Text: ="CC Cédant"
+            Width: =458
+            X: =139
+            Y: =657

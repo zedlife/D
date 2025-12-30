@@ -1,0 +1,341 @@
+Screens:
+  ScreenHauteur:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =Collection_ART;
+        UpdateContext({Charg_ART: "COMILOG"});
+        Charg_ART; UpdateContext({ClickBackToHome: 0})
+
+    Children:
+      - RectQuickActionBar1_44:
+          Control: Rectangle@2.3.0
+          Group: Group2_42
+          Properties:
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - Icon1_105:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_42
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Color: =RGBA(40, 134, 222, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - TextCanvas4_49:
+          Control: Text@0.0.51
+          Group: Group2_42
+          Properties:
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90
+            Size: =12.6
+            Text: =
+            Width: =337
+            X: =150
+      - LblPermistr_41:
+          Control: Label@2.5.1
+          Group: Group2_42
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Permis de travail en hauteur"
+            Width: =336
+            X: =150
+      - Icon1_112:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_42
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(40, 134, 222, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =465
+      - Label7_43:
+          Control: Label@2.5.1
+          Group: Group2_42
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderThickness: =2
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisHauteur
+            Width: =281
+            X: =487
+      - Image5_44:
+          Control: Image@2.2.3
+          Group: Group2_42
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Height: =115.16
+            Image: =R
+            Width: =150
+      - Section1_41:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(40, 134, 222, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =53
+            Size: =26.99
+            Text: |-
+              ="SECTION 1: DESCRIPTIF DES TRAVAUX"
+            Width: =767
+            Y: =90.87
+      - Btn_home_42:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: |-
+              =UpdateContext({ClickBackToHome: ClickBackToHome +1});If(ClickBackToHome < 2, Notify(" Vous allez perdre le permis en cours si vous sortez. Cliquer une seconde fois pour sortir ", NotificationType.Warning, 3000)); If( ClickBackToHome = 2, Navigate(ScreenPermis, ScreenTransition.Fade))
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_113:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            DisplayMode: =If(IsBlank(DropdownPtr.SelectedText.Value),DisplayMode.Disabled ,CheckFeu.Value=true&&IsBlank(DropdownFeu.SelectedText.Value),DisplayMode.Disabled, CheckEspConf.Value=true&&IsBlank(DropdownEspConf.SelectedText.Value),DisplayMode.Disabled,CheckCons.Value=true&&IsBlank(DropdownBonCons.SelectedText.Value),DisplayMode.Disabled,CheckPdp.Value=true&&IsBlank(TextInputRefPdp.Value),DisplayMode.Disabled, CheckAutre.Value=true&&IsBlank(TextInputRefAutre1.Value),DisplayMode.Disabled,DisplayMode.Edit)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: |+
+              =Patch(Collection_Hauteur, LookUp(Collection_Hauteur, IDPermis_Hauteur = RandomPermisHauteur) , {PermisTr_Associe: DropdownPtr.SelectedText.IDPermisTravail, PermisArt_Associé: DropdownPtr.SelectedText.IDPermis_ART, PermisFeu_Associé: If(CheckFeu.Value= true, DropdownFeu.SelectedText.IDPermis_Feu, "N/A"), PermisEspConf_Associe: If(CheckEspConf.Value= true, DropdownEspConf.SelectedText.Value, "N/A"), PermisBonCons_Associe: If(CheckCons.Value= true, DropdownBonCons.SelectedText.Value, "N/A"), Pdp_Associe: If(CheckPdp.Value= true, TextInputRefPdp.Value, "N/A"), Autre_Associe: If(CheckAutre.Value= true, TextInputRefAutre1.Value, "N/A")} )
+              ;
+
+
+              Navigate(ScreenHauteur_1)
+
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - DropdownPtr:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            ChevronBackground: =RGBA(40, 134, 222, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =63
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: =SortByColumns(Filter('Permis de travail', IDPermis_TravailHauteur="En attente",'Créé par (Author)'.Email= User().Email), "ID", SortOrder.Descending)
+            Items.Value: =field_2
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =25
+            Width: =414
+            X: =165
+            Y: =225
+      - CheckFeu:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =74
+            HoverColor: =RGBA(0, 18, 107, 1)
+            Size: =25
+            Text: ="Permis de feu"
+            Width: =319
+            X: =220
+            Y: =306
+      - DropdownFeu:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            ChevronBackground: =RGBA(40, 134, 222, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =59
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: =Filter('Permis de feu', IDPermis_Feu = DropdownPtr.Selected.IDPermis_Feu)
+            Items.Value: =field_1
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =25
+            Visible: =CheckFeu.Value
+            Width: =414
+            X: =165
+            Y: =402
+      - CheckEspConf:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =69
+            HoverColor: =RGBA(0, 18, 107, 1)
+            Size: =25
+            Text: ="Permis d'entrée en espace confiné"
+            Width: =592
+            X: =83
+            Y: =496
+      - DropdownEspConf:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            ChevronBackground: =RGBA(40, 134, 222, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =56
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: =Filter('Permis espace confiné', IDPermis_EspaceConfine = DropdownPtr.Selected.IDPermis_EspaceConfine)
+            Items.Value: =field_1
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =25
+            Visible: =CheckEspConf.Value
+            Width: =414
+            X: =165
+            Y: =571
+      - CheckCons:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =74
+            HoverColor: =RGBA(0, 18, 107, 1)
+            Size: =25
+            Text: ="Consignation"
+            Width: =277
+            X: =241
+            Y: =641
+      - DropdownBonCons:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            ChevronBackground: =RGBA(40, 134, 222, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =62
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: =Filter('Bon de consignation', IDPermis_BonCons = DropdownPtr.Selected.IDBon_Consignation)
+            Items.Value: =field_1
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =25
+            Visible: =CheckCons.Value
+            Width: =414
+            X: =165
+            Y: =722
+      - CheckPdp:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =74
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnUncheck: =Reset(TextInputRefPdp)
+            Size: =25
+            Text: ="Plan de prévention"
+            Width: =368
+            X: =195
+            Y: =815
+      - CheckAutre:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =74
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnUncheck: =Reset(TextInputRefAutre1)
+            Size: =25
+            Text: ="Autre"
+            Width: =163
+            X: =298
+            Y: =978
+      - TextInputRefAutre1:
+          Control: TextInput@0.0.54
+          Properties:
+            Align: =Align.Center
+            Appearance: ='TextInputCanvas.Appearance'.FilledLighter
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            FontSize: =30
+            Height: =64
+            Placeholder: ="Saisir la ref ici"
+            Visible: =CheckAutre.Value
+            Width: =440
+            X: =164
+            Y: =1061
+      - TextInputRefPdp:
+          Control: TextInput@0.0.54
+          Properties:
+            Align: =Align.Center
+            Appearance: ='TextInputCanvas.Appearance'.FilledLighter
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            FontSize: =30
+            Height: =64
+            Placeholder: ="Saisir la ref ici"
+            Visible: =CheckPdp.Value
+            Width: =439
+            X: =165
+            Y: =895
+      - Lbl_date_dbt_TR_6:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =66
+            Size: =30
+            Text: |-
+              ="Permis de travail: "
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =303
+            X: =228
+            Y: =155

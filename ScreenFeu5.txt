@@ -1,0 +1,255 @@
+Screens:
+  ScreenFeu_2:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |
+        =UpdateContext({RequiredElements: 1})
+    Children:
+      - RectQuickActionBar1_29:
+          Control: Rectangle@2.3.0
+          Group: Group2_27
+          Properties:
+            BorderColor: =RGBA(255, 0, 0, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - Image5_29:
+          Control: Image@2.2.3
+          Group: Group2_27
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Height: =115.16
+            Image: =R
+            Width: =150
+      - Icon1_71:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_27
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Color: =RGBA(255, 191, 0, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - TextCanvas4_34:
+          Control: Text@0.0.51
+          Group: Group2_27
+          Properties:
+            BorderColor: =RGBA(255, 0, 0, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90
+            Size: =12.6
+            Text: =
+            Width: =337
+            X: =150
+      - LblPermistr_26:
+          Control: Label@2.5.1
+          Group: Group2_27
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(255, 0, 0, 1)
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Permis de Feu"
+            Width: =337
+            X: =150
+      - Icon1_72:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_27
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 0, 0, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =465
+      - Label7_28:
+          Control: Label@2.5.1
+          Group: Group2_27
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(255, 0, 0, 1)
+            BorderThickness: =2
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisFeu
+            Width: =281
+            X: =487
+      - Section1_26:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(255, 0, 0, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =48
+            Size: =26.99
+            Text: ="DESCRIPTIF DES TRAVAUX"
+            Width: =767
+            Y: =90.87
+      - TextCanvas2_17:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(180, 214, 250, 1)
+            Height: =67
+            Size: =35
+            Text: ="APRES LES TRAVAUX"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =768
+            Y: =138
+      - Gallery6_2:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =829
+            Items: =CheckList_AprèsTr_Feu
+            Selectable: =false
+            TemplateSize: =579
+            Width: =768
+            Y: =218
+          Children:
+            - Rectangle4_2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(0, 18, 107, 1)
+                  Height: =Parent.TemplateHeight - Separator1_2.Height
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.IsSelected
+                  Width: =4
+            - Rectangle7_2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(185, 195, 199, 0.05)
+                  Height: =491
+                  OnSelect: =Select(Parent)
+                  Width: =737
+                  X: =16
+                  Y: =82
+            - TextCanvas3_2:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(13, 50, 61, 1)
+                  Height: =82
+                  Size: =50
+                  Text: =ThisItem.ID
+                  Width: =108
+                  X: =42
+                  Y: =98
+            - Title6_2:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(13, 50, 61, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Bold, FontWeight.Semibold)
+                  Height: =272
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =28
+                  Text: =ThisItem.aspect
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =652
+                  X: =58
+                  Y: =230
+            - Separator1_2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =8
+                  OnSelect: =Select(Parent)
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - Self.Height
+            - Toggle3_2:
+                Control: Classic/Toggle@2.1.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Color: =
+                  Default: =
+                  DisabledBorderColor: =RGBA(53, 61, 63, 1)
+                  FalseFill: =RGBA(255, 0, 0, 1)
+                  FalseText: ="NON"
+                  Font: =Font.'Open Sans'
+                  Height: =70
+                  OnCheck: |-
+                    =UpdateContext({CountChecked: CountChecked +1});
+
+                    If(ThisItem.ID = 1, UpdateContext({RequiredElements: RequiredElements -1}));
+                  OnSelect: =Set(RstToggle3, false)
+                  OnUncheck: |-
+                    =UpdateContext({CountChecked: CountChecked -1});
+
+                    If(ThisItem.ID = 1, UpdateContext({RequiredElements: RequiredElements +1}));
+                  Reset: =RstToggle3
+                  Size: =25
+                  TextPosition: =TextPosition.Left
+                  TrueFill: =RGBA(54, 176, 75, 1)
+                  TrueText: ="OUI"
+                  Width: =262
+                  X: =473
+                  Y: =110
+            - Image1_5:
+                Control: Image@2.2.3
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Height: =55
+                  Image: ='R-removebg-preview'
+                  Visible: =If(ThisItem.Obligatoire=true,true,false)
+                  Width: =50
+                  X: =100
+                  Y: =111
+      - Btn_home_27:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(ScreenFeu_3, ScreenTransition.Fade)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_73:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: |-
+              =If(CountRows(
+                      Filter(Gallery6_2.AllItems, ThisRecord.Obligatoire = true && !Toggle3_2.Value)
+                  ) = 0,UpdateContext({Notif: Notify("Succès", NotificationType.Success, 1000),PatchIt: Patch(Tmp_Consignes_Check, LookUp(Tmp_Consignes_Check, Fin=""),{Fin: Concat(Filter(Gallery6_2.AllItems, Toggle3_2.Value=true), ThisRecord.aspect&"."& Char(9))}), NextScreen: Navigate(ScreenFeu_4) }), Notify("Éléments obligatoires non coché; Veuillez checker ", NotificationType.Warning,2000));
+
+              PatchIt;
+              Notif;
+              NextScreen
+
+              ;Tmp_Consignes_Check
+
+              //Navigate(ScreenFeu_3)
+            Width: =104
+            X: =652
+            Y: =1085.05

@@ -1,0 +1,325 @@
+Screens:
+  ScreenHauteur_5:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |
+        =UpdateContext({ClickValidation:0})
+    Children:
+      - ButtonValider_permis_39:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderRadius: =200
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            DisplayMode: =If(ClickValidation > 1, DisplayMode.Disabled,DisplayMode.Edit)
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =101.67
+            Icon: ="Checkmark"
+            IconStyle: ='ButtonCanvas.IconStyle'.Filled
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: "=UpdateContext({ClickValidation: ClickValidation + 1});\nUpdateContext({CorpMail: \"<h2> Permis de travail en hauteur émis</h2>\n  <p><b><strong>N° Permis de travail en hauteur :</strong></b> \" &RandomPermisHauteur& \"</p>\n   <p><b><strong>N° Permis de travail associé :</strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).PermisTr_Associe & \" </p>\n   <p><b><strong>N° ART associé :</strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).PermisArt_Associé & \" </p>\n   <p><b><strong>N° Permis de feu associé :</strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).PermisFeu_Associé & \" </p>\n   <p><b><strong>N° Permis d'entrée en espace confiné associé :</strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).PermisEspConf_Associe & \" </p>\n   <p><b><strong>N° Bon de consignation associé :</strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).PermisBonCons_Associe & \" </p>\n   <p><b><strong>N° Plan de prévention associé :</strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).Pdp_Associe & \" </p>\n   <p><b><strong>N° Permis Autre :</strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).Autre_Associe & \" </p>\n   <p><b><strong>Nature de l'opération: </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).NatureOperation_Hauteur & \"</p>\n  <p><b><strong>Localisation: </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).Localisation_Hauteur & \"</p>\n  <p><b><strong>Type d'activité : </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).TypeActivite_Hauteur &\"</p>\n  <p><b><strong>Choix de protection : </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).ChoixProtection_Hauteur &\"</p>\n  <p><b><strong>Date de début des travaux: </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).DateDebut_Hauteur & \"</p>\n  <p><b><strong>A : </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).HeureDebut_Hauteur &\" </p>\n  <p><b><strong>Chargé des travaux : </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).NomChargeTravaux_Hauteur &\"</p>\n  <p><b><strong>Exploitant : </strong></b> \" & LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).NomExploitant_Hauteur &\"</p>\n  <p><b><strong>Signatures :</strong></b></p>\n  <table style='width:100%; border:none;'>\n    <tr>\n    <td style='text-align:center;'>\n        <p><b>CHARGÉ DE TRAVAUX</b></p>\n        <img src='\" &LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).Base64SignChargeTravaux_Hauteur & \"' style='width:300px;' />\n      </td>\n      <td style='text-align:center;'>\n        <p><b>EXPLOITANT</b></p>\n        <img src='\" &LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).Base64SignXploitant_Hauteur & \"' style='width:300px;' />\n      </td>\n    </tr>\n  </table>\"});\nIf(\n    ClickValidation < 2,\n    Notify(\n        \" Cliquer une seconde fois pour confirmer \",\n        NotificationType.Warning,\n        1000\n    )\n);\n\nIf(\n    ClickValidation = 2,\n    Office365Outlook.SendEmailV2(LookUp(Collection_Hauteur, IDPermis_Hauteur= RandomPermisHauteur).MailChargeTravaux_Hauteur, \"N° \"&RandomPermisHauteur,CorpMail, {Cc: User().Email}\n));\nIf(\n    ClickValidation = 2, UpdateContext({PatchItTR: Patch('Permis de travail', LookUp('Permis de travail', IDPermisTravail = DropdownPtr.SelectedText.Value), {IDPermis_TravailHauteur: RandomPermisHauteur})})\n);\nIf( ClickValidation = 2,  CheckFeu.Value = true, UpdateContext({PatchItFeu: Patch('Permis de feu', LookUp('Permis de feu', IDPermis_Feu = DropdownFeu.SelectedText.IDPermis_Feu), {IDPermisTravail_Hauteur: RandomPermisHauteur})}) )\n;\n\nIf( ClickValidation = 2, CheckEspConf.Value = true, UpdateContext({PatchItEspConf: Patch('Permis espace confiné', LookUp('Permis espace confiné', IDPermis_EspaceConfine = DropdownEspConf.SelectedText.Value), {IDPermisTravail_Hauteur: RandomPermisHauteur})}))\n;\n\nIf( ClickValidation = 2, CheckCons.Value = true,  UpdateContext({PatchItCons: Patch('Bon de consignation', LookUp('Bon de consignation', IDPermis_BonCons = DropdownBonCons.SelectedText.Value), {IDPermisTravail_Hauteur: RandomPermisHauteur})}) )\n;\n\n\nIf( ClickValidation = 2 , UpdateContext({PatchItArt: Patch(ART, LookUp(ART, IDPermis_ART = DropdownPtr.SelectedText.IDPermis_ART), {IDPermisTravail_Hauteur: RandomPermisHauteur})}) )\n;\nIf(\n    ClickValidation = 2,\n    Notify(\n        \"Permis validé avec succès\",\n        NotificationType.Success\n    )\n);\n\nIf(\n    ClickValidation = 2,\n    ForAll(\n        Collection_Hauteur,\n        Patch(\n            'Permis travail hauteur',\n            Defaults('Permis travail hauteur'),\n            {\n                IDPermis_TravailHauteur: ThisRecord.IDPermis_Hauteur,\n                NatureOperation_TravailHauteur: ThisRecord.NatureOperation_Hauteur,\n                LieuTravailHauteur: ThisRecord.Localisation_Hauteur,\n                NomChargeTravaux_Hauteur: ThisRecord.NomChargeTravaux_Hauteur,\n                SignChargeTravaux_Hauteur: ThisRecord.SignChargTravaux_Hauteur,\n                NomExploitant_Hauteur: ThisRecord.NomExploitant_Hauteur,\n                SignExploitant_Hauteur: ThisRecord.SignExploitant_Hauteur,\n               DateValidation:Now(),\n               IDPermis_Travail:ThisRecord.PermisTr_Associe,\n               IDPermisFeu_Hauteur: ThisRecord.PermisFeu_Associé,\n               IDPermisEspConf_Hauteur: ThisRecord.PermisEspConf_Associe,\n               IDBonCons_Hauteur: ThisRecord.PermisBonCons_Associe,\n               IDPermisAutre_Hauteur: ThisRecord.Autre_Associe,\n               IDPDP_Hauteur: ThisRecord.Pdp_Associe,\n               DateDebut_TravailHauteur: ThisRecord.DateDebut_Hauteur,\n               HeureDebutTravaux_Hauteur:ThisRecord.HeureDebut_Hauteur,\n               TypeOperation_Hauteur:ThisRecord.TypeActivite_Hauteur,\n               ChoixProtectionContreChutes_Hauteur: ThisRecord.ChoixProtection_Hauteur\n               \n            }\n        )\n    )\n) ;\n\n\nPatchItArt;\nPatchItCons;\nPatchItEspConf;\nPatchItFeu;\nPatchItTR\n;\n\n\nIf(\n    ClickValidation = 2,\n    \n        Navigate(ScreenPermis)\n    \n);\n\n\n"
+            Text: ="Valider & Enregistrer"
+            Width: =265
+            X: =498
+            Y: =1078
+      - Lbl_descript_TR_13:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =62.08
+            Size: =26.99
+            Text: ="Remplir chaque profil puis valider"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =614
+            X: =11
+            Y: =194
+      - Btn_exploitant_12:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |-
+              =
+              UpdateContext({TmpText: "CHARGÉ DE TRAVAUX", ShowPop4: true})
+              ;
+
+              Reset(Lbl_Updt_Nom_2);Reset(Lbl_MailChefManoeuvre_LV_1);Reset(Lbl_Updt_Sign_2)
+            Text: ="CHARGÉ DE TRAVAUX"
+            Width: =458
+            X: =150
+            Y: =430
+      - Btn_Exploitant:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |-
+              =
+              UpdateContext({TmpText: "EXPLOITANT", ShowPop4: true});
+              Reset(Lbl_Updt_Nom_2);Reset(Lbl_Updt_Sign_2)
+            Text: ="EXPLOITANT"
+            Width: =458
+            X: =158
+            Y: =596
+      - RectQuickActionBar1_50:
+          Control: Rectangle@2.3.0
+          Group: Group2_48
+          Properties:
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - Image5_50:
+          Control: Image@2.2.3
+          Group: Group2_48
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Height: =115.16
+            Image: =R
+            Width: =150
+      - Icon1_128:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_48
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Color: =RGBA(40, 134, 222, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - TextCanvas4_55:
+          Control: Text@0.0.51
+          Group: Group2_48
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90
+            Size: =12.6
+            Text: =
+            Width: =337
+            X: =150
+      - LblPermistr_47:
+          Control: Label@2.5.1
+          Group: Group2_48
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Permis de travail en hauteur"
+            Width: =337
+            X: =150
+      - Icon1_129:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_48
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(40, 134, 222, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =465
+      - Label7_49:
+          Control: Label@2.5.1
+          Group: Group2_48
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(40, 134, 222, 1)
+            BorderThickness: =2
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisHauteur
+            Width: =281
+            X: =487
+      - Section1_47:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(40, 134, 222, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =51
+            Size: =26.99
+            Text: |-
+              ="SECTION 5: VALIDATION DU PERMIS"
+            Width: =767
+            Y: =90
+      - Btn_home_48:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(ScreenHauteur_4, ScreenTransition.Fade)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Lbl_Updt_Sign_7:
+          Control: PenInput@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =482.24
+            OnSelect: |-
+              =UpdateContext({VarTest: Lbl_Updt_Sign_7.Image})
+            Size: =1.8
+            Visible: =ShowPop4
+            Width: =692
+            X: =37
+            Y: =207
+      - RectanglePop2_8:
+          Control: Rectangle@2.3.0
+          Group: Group7_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 0)
+            BorderStyle: =BorderStyle.Dotted
+            Fill: =RGBA(0, 0, 0, 0.7)
+            Height: =1229
+            Visible: =ShowPop4
+            Width: =768
+      - gridPop2_10:
+          Control: Rectangle@2.3.0
+          Group: Group7_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =10
+            Fill: =RGBA(255, 255, 255, 1)
+            FocusedBorderThickness: =4
+            Height: =1071.55
+            Visible: =ShowPop4
+            Width: =760
+            Y: =89.97
+      - TextCanvas2_31:
+          Control: Text@0.0.51
+          Group: Group7_1
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =110.66
+            Size: =26.99
+            Text: =TmpText
+            VerticalAlign: =VerticalAlign.Middle
+            Visible: =ShowPop4
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =351
+            X: =14
+            Y: =117.86
+      - Lbl_Updt_Nom_2:
+          Control: Classic/TextInput@2.3.2
+          Group: Group7_1
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =If(TmpText="EXPLOITANT", User().FullName,"")
+            Font: =Font.'Open Sans'
+            Height: =125
+            HintText: ="Nom & Prenom"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            OnSelect: =
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Visible: =ShowPop4
+            Width: =692
+            X: =30
+            Y: =207
+      - Lbl_Updt_Sign_2:
+          Control: PenInput@2.3.0
+          Group: Group7_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =482.24
+            OnSelect: |-
+              =UpdateContext({VarTest: Lbl_Updt_Sign_2.Image})
+            Size: =1.8
+            Visible: =ShowPop4
+            Width: =692
+            X: =30
+            Y: =479.54
+      - IconPop2_Cancel_8:
+          Control: Classic/Icon@2.5.0
+          Group: Group7_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 0, 0, 1)
+            Height: =174.54
+            Icon: =Icon.CancelBadge
+            OnSelect: |-
+              = Reset(Lbl_Updt_Sign_2);
+               Reset(Lbl_Updt_Nom_2)
+               ;
+               Reset(Lbl_MailChefManoeuvre_LV_1);
+               UpdateContext({ShowPop4: false})
+            Visible: =ShowPop4
+            Width: =135
+            X: =20
+            Y: =986.98
+      - IconPop2_Accept_8:
+          Control: Classic/Icon@2.5.0
+          Group: Group7_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =179.94
+            Icon: =Icon.CheckBadge
+            OnSelect: |-
+              =
+
+              If(Lbl_Updt_Sign_2.Image <> VarTest, Notify("Signature obligatoire", NotificationType.Error, 1000),TmpText = "CHARGÉ DE TRAVAUX" , UpdateContext({PatchColl:Patch(Collection_Hauteur,LookUp(Collection_Hauteur, IDPermis_Hauteur = RandomPermisHauteur),{NomChargeTravaux_Hauteur: Lbl_Updt_Nom_2.Text, MailChargeTravaux_Hauteur: Lbl_MailChefManoeuvre_LV_1.Text, Base64SignChargeTravaux_Hauteur: Mid(JSON(Lbl_Updt_Sign_2.Image, JSONFormat.IgnoreBinaryData),2,Len(JSON(Lbl_Updt_Sign_2.Image, JSONFormat.IgnoreBinaryData))-2), SignChargTravaux_Hauteur: Lbl_Updt_Sign_2.Image } ), ResetSign: Reset(Lbl_Updt_Sign_2), ShowPop4: false}) , TmpText = "EXPLOITANT" , UpdateContext({PatchColl:Patch(Collection_Hauteur,LookUp(Collection_Hauteur, IDPermis_Hauteur = RandomPermisHauteur),{NomExploitant_Hauteur: Lbl_Updt_Nom_2.Text, Base64SignXploitant_Hauteur: Mid(JSON(Lbl_Updt_Sign_2.Image, JSONFormat.IgnoreBinaryData),2,Len(JSON(Lbl_Updt_Sign_2.Image, JSONFormat.IgnoreBinaryData))-2), SignExploitant_Hauteur:Lbl_Updt_Sign_2.Image }), ResetSign: Reset(Lbl_Updt_Sign_2), ShowPop4: false}), Notify("Quelque chose s'est mal passé", NotificationType.Error,2000));
+
+              PatchColl;
+              ResetSign
+            Visible: =ShowPop4
+            Width: =134
+            X: =605
+            Y: =986.98
+      - Lbl_MailChefManoeuvre_LV_1:
+          Control: Classic/TextInput@2.3.2
+          Group: Group7_1
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =108
+            HintText: ="e-mail (johndoe1@domain.com)"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Visible: =If(ShowPop4 = true && TmpText = "CHARGÉ DE TRAVAUX", true, false)
+            Width: =694
+            X: =28
+            Y: =351

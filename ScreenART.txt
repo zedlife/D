@@ -1,0 +1,329 @@
+Screens:
+  ScreenART:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        = UpdateContext({ClickBackToHome: 0})
+
+    Children:
+      - RectQuickActionBar1_2:
+          Control: Rectangle@2.3.0
+          Group: Group2_2
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_2:
+          Control: Text@0.0.51
+          Group: Group2_2
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Icon1_4:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_2
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_2:
+          Control: Label@2.5.1
+          Group: Group2_2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Analyse des Risques à la Tache"
+            Width: =352
+            X: =150
+      - Icon1_5:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =0
+            X: =513
+      - Image5_2:
+          Control: Image@2.2.3
+          Group: Group2_2
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Height: =115.16
+            Image: =R
+            Width: =164
+      - Label7_2:
+          Control: Label@2.5.1
+          Group: Group2_2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisART
+            Width: =266
+            X: =502
+      - Section1_1:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(54, 176, 75, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =44.99
+            Size: =26.99
+            Text: |-
+              ="SECTION 1: SCOPE"
+            Width: =767
+            Y: =90.87
+      - Lbl_date_dbt_TR_1:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =71.08
+            Size: =26.99
+            Text: ="Début des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =331
+            X: =33
+            Y: =764.75
+      - Lbl_lieu_TR_2:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =50.38
+            Size: =26.99
+            Text: ="Localisation:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =501
+            X: =31
+            Y: =376.98
+      - Lbl_descript_TR_1:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =62.08
+            Size: =26.99
+            Text: ="Designation de la tache à réaliser:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =614
+            X: =31
+            Y: =152.05
+      - Btn_Designation_ART:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Clear: =true
+            Default: =""
+            Font: =Font.'Open Sans'
+            Height: =126.86
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Mode: =TextMode.MultiLine
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Reset: =true
+            Size: =19.79
+            Width: =665
+            X: =31
+            Y: =214.13
+      - Lbl_lieu_TR_3:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =70.18
+            Size: =26.99
+            Text: ="Entreprise chargée des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =664
+            X: =32
+            Y: =515.53
+      - Lbl_Soustraitant_ART:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =73.78
+            HintText: ="Précisez"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =22.49
+            Visible: =CboxEntrepriseChargeTR_ART.Selected.Value = "SOUS-TRAITANT"
+            Width: =210
+            X: =47
+            Y: =663.98
+      - Btn_home_2:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: |-
+              =UpdateContext({ClickBackToHome: ClickBackToHome +1});If(ClickBackToHome < 2, Notify(" Vous allez perdre le permis en cours si vous sortez. Cliquer une seconde fois pour sortir ", NotificationType.Warning, 3000)); If( ClickBackToHome = 2, Navigate(ScreenPermis, ScreenTransition.Fade))
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_25:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: "=\nIf(Btn_Designation_ART.Text=\"\", Notify(\"Remplir la désignation de la tache\",NotificationType.Error,3000),If(CboxEntrepriseChargeTR_ART.Selected.Value=\"SOUS-TRAITANT\" && Lbl_Soustraitant_ART.Text = Blank(), Notify(\"Remplir le sous-traitant\",NotificationType.Error,3000 ) ,If( Lbl_Localisation_ART_2.Selected.Value=Blank(), Notify(\"Sélectionner la localisation des travaux\",NotificationType.Error,3000),UpdateContext({PatchIt: Patch(\n    Collection_ART,\n    LookUp(\n        Collection_ART,\n        Value(ID_Session_ART) = 1\n    ),\n    {\n        Designation_TacheART: Btn_Designation_ART.Text,\n        Localisation: Lbl_Localisation_ART_2.Selected.Value,\n        EntrepriseChargTR_ART: If(CboxEntrepriseChargeTR_ART.Selected.Value=\"SOUS-TRAITANT\",Upper(Lbl_Soustraitant_ART.Text),\"COMILOG\"),\n        DateDebut_ART: DatePickerDebutTR_ART.SelectedDate,\n        ART_requis: Toggle1.Checked,\n        IDPermis_ART: RandomPermisART\n        \n    }\n), CollectIt1:ClearCollect(\n    Coll_ART_EtpTR,\n    {\n        Tmp_ID_Session: 1 ,\n        EtpTR: \"\",\n        Rsk_Etp_ART: \"\",\n        MoyPrev_Etp_ART: \"\",\n        Resp_Etp_ART: \"\"\n   }\n), CollectIt2:ClearCollect(\n    Coll_tp_En_HTML,{Value:\n    1, Etp: \"\"\n}), NextScreen:Navigate(ScreenART_1)}))) );\n\n\n\n\n\nPatchIt;\nCollectIt1;\nCollectIt2;\nNextScreen;\n\n\n"
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - Toggle1:
+          Control: Toggle@1.1.5
+          Properties:
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            FontSize: =30
+            Height: =60.28
+            Label: ="La tache necessite un permis de travail ?"
+            OnCheck: =UpdateContext({ART_Check:true})
+            OnUncheck: =UpdateContext({ART_Check:false})
+            Width: =649
+            X: =33
+            Y: =853.82
+      - CboxEntrepriseChargeTR_ART:
+          Control: ComboBox@0.0.51
+          Properties:
+            Appearance: ='ComboboxCanvas.Appearance'.Outline
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            DefaultSelectedItems: =["COMILOG"]
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(54, 176, 75, 1)
+            FontSize: =30
+            FontWeight: =FontWeight.Semibold
+            Height: =71.08
+            InputTextPlaceholder: ="Sectionnez"
+            Items: =["COMILOG", "SOUS-TRAITANT"]
+            Width: =513
+            X: =47
+            Y: =577.61
+      - DatePickerDebutTR_ART:
+          Control: DatePicker@0.0.46
+          Properties:
+            Appearance: ='DatePickerCanvas.Appearance'.Outline
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            FontWeight: =FontWeight.Bold
+            Height: =69
+            Placeholder: =Now()
+            SelectedDate: =Now()
+            StartDate: =Now()
+            Width: =347
+            X: =311
+            Y: =766
+      - Lbl_Localisation_ART:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            ChevronBackground: =RGBA(54, 176, 75, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            DisplayFields: =["Value"]
+            Font: =Font.'Open Sans'
+            Height: =73
+            HoverFill: =RGBA(186, 202, 226, 1)
+            InputTextPlaceholder: ="Choisir la zone"
+            Items: |-
+              =["COMILOG",
+              "DTM-C2M"]
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SearchFields: =["Value"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =25
+            Width: =319
+            X: =27
+            Y: =434
+      - Lbl_Localisation_ART_2:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            ChevronBackground: =RGBA(54, 176, 75, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            DisplayFields: =["Value"]
+            Font: =Font.'Open Sans'
+            Height: =72
+            HoverFill: =RGBA(186, 202, 226, 1)
+            InputTextPlaceholder: ="Choisir la zone"
+            Items: =If(Lbl_Localisation_ART.Selected.Value="COMILOG",Collection_Site_Comilog,Lbl_Localisation_ART.Selected.Value="DTM-C2M",Collection_Site_C2M)
+            MultiValueDelimiter: =","
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SearchFields: =["Value"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =18
+            Visible: =If(Lbl_Localisation_ART.Selected.Value<>Blank(),true, false)
+            Width: =393
+            X: =359
+            Y: =435
+      - Icon6:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =36
+            Icon: =Icon.Reload
+            OnSelect: =Reset(Lbl_Localisation_ART_2)
+            Visible: =If(Lbl_Localisation_ART.Selected.Value<>Blank(),true, false)
+            Width: =40
+            X: =696
+            Y: =391

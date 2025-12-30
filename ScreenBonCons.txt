@@ -1,0 +1,328 @@
+Screens:
+  ScreenBonCons:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =
+        If(NumeroART ="", UpdateContext({ShowPop_ArtRequis: true}),  UpdateContext({ShowPop_ArtRequis: false}) );
+        // UpdateContext({ShowPop_ArtRequis: false});;
+
+        UpdateContext({RequiredART: NumeroART});UpdateContext({ShowPop_ArtRequis:IsBlank(NumeroART)});
+        If(IsBlank(NumeroART)=false, UpdateContext({Tmp_RefART: NumeroART})  && Lbl_RefART.DisplayMode.View, UpdateContext({Tmp_RefART:""}) && Lbl_RefART.DisplayMode.Edit);
+        //Collection_ART;;
+        //Collection_ART;;
+        UpdateContext({ClickBackToHome: 0})
+
+    Children:
+      - RectQuickActionBar1_6:
+          Control: Rectangle@2.3.0
+          Group: Group2_6
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_6:
+          Control: Text@0.0.51
+          Group: Group2_6
+          Properties:
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Icon1_14:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_6
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(15, 108, 189, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_6:
+          Control: Label@2.5.1
+          Group: Group2_6
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: ="BON DE CONSIGNATION"
+            Width: =271
+            X: =168
+      - Icon1_15:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_6
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(15, 108, 189, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478.45
+      - Label7_6:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisBonCons
+            Width: =271
+            X: =497
+      - Image5_6:
+          Control: Image@2.2.3
+          Group: Group2_6
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =121.46
+            Image: =R
+            Width: =150
+      - Section1_6:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(15, 108, 189, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =48
+            Size: =26.99
+            Text: |-
+              ="SECTION 1: INFORMATIONS GENERALES"
+            Width: =768
+            Y: =90.87
+      - Lbl_duree_TR_3:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =80.97
+            Size: =26.99
+            Text: ="Heure de début  (H):"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =294
+            X: =416
+            Y: =200
+      - Lbl_date_dbt_TR_2:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =71.08
+            Size: =26.99
+            Text: ="Début des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =331
+            X: =25
+            Y: =204
+      - DatePickerDebutTR_BonCons:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            BorderColor: =RGBA(15, 108, 189, 1)
+            DefaultDate: =Now()
+            DisabledBorderColor: =RGBA(40, 134, 222, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            DisplayMode: =DisplayMode.Disabled
+            Font: =Font.'Open Sans'
+            Height: =58.48
+            IconBackground: =RGBA(56, 96, 178, 1)
+            IconFill: =RGBA(255, 255, 255, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =22.49
+            StartYear: =2024
+            Width: =331
+            X: =25
+            Y: =269
+      - Lbl_DureePrevue_BonCons:
+          Control: NumberInput@2.9.12
+          Properties:
+            Appearance: ='NumberInput.Appearance'.Outline
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            FontSize: =35
+            Height: =56
+            Width: =77
+            X: =425
+            Y: =271
+      - Lbl_lieu_TR_5:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =85.47
+            Size: =26.99
+            Text: ="Localisation des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =271
+            X: =25
+            Y: =359
+      - Lbl_eqt_TR_1:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =80.97
+            Size: =26.99
+            Text: ="N° Permis de travail associé:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =319
+            X: =423
+            Y: =363
+      - Lbl_descript_TR_7:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =71.08
+            Size: =26.99
+            Text: ="Descriptif des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =409
+            X: =93
+            Y: =573
+      - Lbl_Descript_BonCons:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(15, 108, 189, 1)
+            Clear: =true
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =196.14
+            HintText: ="Faites une description brève des travaux"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Mode: =TextMode.MultiLine
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Reset: =true
+            Size: =19.79
+            Width: =592
+            X: =93
+            Y: =655
+      - Btn_home_8:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: |-
+              =UpdateContext({ClickBackToHome: ClickBackToHome +1});If(ClickBackToHome < 2, Notify(" Vous allez perdre le permis en cours si vous sortez. Cliquer une seconde fois pour sortir ", NotificationType.Warning, 3000)); If( ClickBackToHome = 2, Navigate(ScreenPermis, ScreenTransition.Fade))
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_49:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: |+
+              =
+
+              If(Lbl_DureePrevue_BonCons.Value = Blank(), Notify("Veuillez remplir la duree prévue des travaux",NotificationType.Error, 2000), Lbl_Descript_BonCons.Text = Blank(),  Notify("Veuillez remplir la description",NotificationType.Error, 2000), Lbl_Localisation_BonCons.Selected.Value = Blank(),  Notify("Veuillez remplir la localisation des travaux",NotificationType.Error, 2000), UpdateContext({PatchCollPTR: Patch(Collection_BonCons, LookUp(Collection_BonCons, IDPermis_BonCons = RandomPermisBonCons), {DateDebut_BonCons: DateAdd(DateAdd(DatePickerDebutTR_BonCons.SelectedDate, Lbl_DureePrevue_BonCons.Value, TimeUnit.Hours), Lbl_DureePrevue_BonCons_1.Value, TimeUnit.Minutes), HeurPrevue_BonCons:Lbl_DureePrevue_BonCons.Value&" H "&Lbl_DureePrevue_BonCons_1.Value, LieuTravaux_BonCons: Lbl_Localisation_BonCons.Selected.Value, IDPtr_Associe: DropdownPTR_BonCons.Selected.IDPermisTravail, DescriptifTravaux_BonCons: Lbl_Descript_BonCons.Text}), NextScreen: Navigate(ScreenBonCons_1, ScreenTransition.Cover)}));
+
+              PatchCollPTR;
+              NextScreen;
+
+
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - DropdownPTR_BonCons:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(15, 108, 189, 1)
+            ChevronBackground: =RGBA(15, 108, 189, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =59
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: =SortByColumns(Filter('Permis de travail', IDBon_Consignation="En attente",'Créé par (Author)'.Email= User().Email), "ID", SortOrder.Descending)
+            Items.Value: =field_2
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            Reset: =
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =25
+            Width: =300
+            X: =408
+            Y: =451
+      - Lbl_duree_TR_5:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =64
+            Size: =35
+            Text: ="H"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =58
+            X: =513
+            Y: =269
+      - Lbl_DureePrevue_BonCons_1:
+          Control: NumberInput@2.9.12
+          Properties:
+            Appearance: ='NumberInput.Appearance'.Outline
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            FontSize: =35
+            Height: =56
+            Width: =77
+            X: =544
+            Y: =273
+      - Lbl_Localisation_BonCons:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            BorderColor: =RGBA(39, 113, 194, 1)
+            ChevronBackground: =RGBA(39, 113, 194, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(Self.BorderColor, 15%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            DefaultSelectedItems: '=If(IsBlank(DropdownPTR_BonCons.SelectedText),Blank(),[LookUp(ART, IDPermisTravail=DropdownPTR_BonCons.SelectedText.IDPermisTravail).LieuTravaux])   '
+            DisplayFields: =["Value"]
+            Font: =Font.'Open Sans'
+            Height: =59
+            HoverFill: =RGBA(186, 202, 226, 1)
+            InputTextPlaceholder: ="Choisir la zone"
+            Items: =Collection_Site
+            MultiValueDelimiter: =","
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SearchFields: =["Value"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =25
+            Width: =342
+            X: =25
+            Y: =451

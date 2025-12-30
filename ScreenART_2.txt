@@ -1,0 +1,191 @@
+Screens:
+  ScreenART_2:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =UpdateContext({ClickValidation: 0 });
+    Children:
+      - Section1_10:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(54, 176, 75, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =53
+            Size: =26.99
+            Text: |-
+              ="SECTION 3: VALIDATION"
+            Width: =768
+            Y: =110
+      - Btn_home_4:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(ScreenART_1, ScreenTransition.Fade)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Btn_exploitant:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |+
+              =Reset(Updt_SignXploitant);
+              Navigate(ScreenART_exploitant, ScreenTransition.Fade)
+            Text: ="EXPLOITANT"
+            Width: =458
+            X: =151
+            Y: =436.36
+      - ButtonValider_permis_7:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |+
+              =Reset(Updt_SignCharg_TR);
+              Navigate(ScreenART_chargeTravaux, ScreenTransition.Fade)
+            Text: ="CHARGE DE TRAVAUX"
+            Width: =458
+            X: =146
+            Y: =622.6
+      - Lbl_descript_TR_2:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =62.08
+            Size: =26.99
+            Text: ="Remplir chaque profil puis valider"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =614
+            X: =31
+            Y: =175.44
+      - ButtonValider_permis_8:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderRadius: =200
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            DisplayMode: =If( ClickValidation = 2 ,DisplayMode.Disabled,DisplayMode.Edit)
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =101.67
+            Icon: ="Checkmark"
+            IconStyle: ='ButtonCanvas.IconStyle'.Filled
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: "=// Incrément du compteur\nUpdateContext({ClickValidation: ClickValidation + 1});\n\n\nUpdateContext({Status: If(Toggle1.Checked, \"En attente\", \"Non-requis\"),CorpMail: \"<h2> Nouvelle Analyse des Risques à la Tache effectuée</h2>\n  <p><b><strong>N°ART :</strong></b>\" &RandomPermisART& \"</p>\n  <p><b><strong>Description des travaux: </strong></b>\" & LookUp(Collection_ART, IDPermis_ART= RandomPermisART).Designation_TacheART & \"</p>\" & \n  ETP_Html &\n  \"<p><b><strong>Localisation: </strong></b>\" & LookUp(Collection_ART, IDPermis_ART= RandomPermisART).Localisation & \"</p>\n  <p><b><strong>Date de début des travaux: </strong></b>\" & LookUp(Collection_ART, IDPermis_ART= RandomPermisART).DateDebut_ART & \"</p>\n  <p><b><strong>Entreprise chargée des travaux: </strong></b>\" & LookUp(Collection_ART, IDPermis_ART= RandomPermisART).EntrepriseChargTR_ART & \" </p>\n  <p><b><strong>Chargé des travaux: </strong></b>\" & LookUp(Collection_ART, IDPermis_ART= RandomPermisART).ChargTR_ART & \"</p>\n  <p><b><strong>Signatures :</strong></b></p>\n  <table style='width:100%; border:none;'>\n    <tr>\n      <td style='text-align:center;'>\n        <p><b>Chargé des travaux</b></p>\n        <img src='\" & LookUp(Collection_ART, IDPermis_ART = RandomPermisART).SignChargTR_ART & \"' style='width:150px;' />\n      </td>\n      <td style='text-align:center;'>\n        <p><b>Exploitant</b></p>\n        <img src='\" & LookUp(Collection_ART, IDPermis_ART = RandomPermisART).SignEmploye_ART & \"' style='width:150px;' />\n      </td>\n    </tr>\n  </table>\"});\n\n\n\n\n\nIf(\n    ClickValidation < 2,\n    Notify(\n        \" Cliquer une seconde fois pour confirmer \",\n        NotificationType.Warning,\n        1000\n    )\n);\nIf(\n    ClickValidation < 2,\n    Patch(\n        Collection_ART,\n        LookUp(\n            Collection_ART,\n            IDPermis_ART = RandomPermisART\n        ),\n        {DateValidation_ART: Now()}\n    )\n);\nIf(\n    ClickValidation = 2,\n    Office365Outlook.SendEmailV2( User().Email, \"N° \"&LookUp(Collection_ART, IDPermis_ART= RandomPermisART).IDPermis_ART,CorpMail, {Cc: LookUp(Collection_ART, IDPermis_ART= RandomPermisART).MailChargTR}\n));\nIf(\n    ClickValidation = 2,\n    Notify(\n        \"Permis validé avec succès\",\n        NotificationType.Success,2000\n    )\n);\n\n\nIf(\n    ClickValidation = 2,\n    ForAll(\n        Collection_ART,\n        Patch(\n            ART,\n            Defaults(ART),\n            {\n                IDPermis_ART: ThisRecord.IDPermis_ART,\n                Designation_Tache: ThisRecord.Designation_TacheART,\n                LieuTravaux: ThisRecord.Localisation,\n                EtapeTR: ETPx,\n                NomEmploye: ThisRecord.NomEmploye_ART,\n                ChargeTravaux: ThisRecord.ChargTR_ART,\n                EntrepriseChargeTR: ThisRecord.EntrepriseChargTR_ART,\n                SignEmploye: Updt_SignXploitant.Image,\n                SignChargeTR: Updt_SignCharg_TR.Image,\n                DateDebut: DatePickerDebutTR_ART.SelectedDate,\n                DateValidation: Now(),\n                MailChargeTravaux: MailChargTR,\n                Suivi: Status,\n                EtapeTR_HTML:ETP_Html\n            }\n        )\n    )\n) ;\nIf(\n    ClickValidation = 2,\n    If(\n        Toggle1.Checked,\n        Navigate(ScreenPermis),\n        Navigate(ScreenPermis)\n    )\n);\n\n\n\n\n/*\n\n// Premier clic : notification de confirmation\nIf(\n    ClickValidation = 1;\n    Notify(\"Cliquer une seconde fois pour confirmer\"; NotificationType.Warning; 1000)\n    // Sinon, on passe à l'étape suivante\n);;\n\n// Deuxième clic : traitement confirmé\nIf(\n    ClickValidation = 2;\n    \n    // Connecté → envoyer mail, patcher SharePoint + local, naviguer\n    If(\n        Connection.Connected;\n        // 1. Patch local immédiat\n        Patch(\n            Collection_ART;\n            LookUp(Collection_ART; IDPermis_ART = RandomPermisART);\n            {DateValidation_ART: Now();\n            EtpTravail_ART:ETPx}\n        );;\n\n        // 2. Envoi mail\n        Office365Outlook.SendEmailV2(\n            User().Email;\n            \"N° \" & LookUp(Collection_ART; IDPermis_ART = RandomPermisART).IDPermis_ART;\n            CorpMail;\n            {Cc: LookUp(Collection_ART; IDPermis_ART = RandomPermisART).MailChargTR; IsHtml: true}\n        );;\n\n        Notify(\"Permis validé avec succès\"; NotificationType.Success; 2000);;\n\n        \n\n        // 3. Envoi vers SharePoint\n        ForAll(\n            Collection_ART;\n            Patch(\n                ART;\n                Defaults(ART);\n                {\n                    IDPermis_ART: ThisRecord.IDPermis_ART;\n                    Designation_Tache: ThisRecord.Designation_TacheART;\n                    LieuTravaux: ThisRecord.Localisation;\n                    EtapeTR: ETPx;\n                    NomEmploye: ThisRecord.NomEmploye_ART;\n                    ChargeTravaux: ThisRecord.ChargTR_ART;\n                    EntrepriseChargeTR: ThisRecord.EntrepriseChargTR_ART;\n                    SignEmploye: Updt_SignXploitant.Image;\n                    SignChargeTR: Updt_SignCharg_TR.Image;\n                    DateDebut: DatePickerDebutTR_ART.SelectedDate;\n                    DateValidation: Now();\n                    MailChargeTravaux: MailChargTR;\n                    Suivi: Status\n                }\n            )\n        );;\n\n        // 4. Navigation éventuelle\n        If(Toggle1.Checked; Navigate(ScreenPermis; ScreenTransition.Cover); Navigate(ScreenPermis; ScreenTransition.Cover));Connection.Connected=false;\n    \n    // Hors-ligne → stocker localement\n   Patch(\n            Collection_ART;\n            LookUp(Collection_ART; IDPermis_ART = RandomPermisART);\n            {DateValidation_ART: Now();\n            EtpTravail_ART:ETPx}\n        );;\n    SaveData(Collection_ART; \"StockageData\");;\n    Notify(\"Pas de connexion : validation stockée en local. Les données seront envoyées automatiquement une fois reconnecté\"; NotificationType.Warning; 4000)\n    )\n    \n);;*/\n\n// Reset des zones de saisie et signatures\nReset(Updt_MailCharg_TR);\nReset(Updt_Charg_TR);\nReset(Updt_FonctionCharg_TR);\nReset(Updt_SignCharg_TR);\nReset(Updt_FonctionXploitant);\nReset(Updt_SignXploitant);\n\n\n"
+            Text: ="Valider & Enregistrer"
+            Width: =265
+            X: =478
+            Y: =1068.85
+      - RectQuickActionBar1_11:
+          Control: Rectangle@2.3.0
+          Group: Group2_8
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+            Y: =20
+      - TextCanvas4_11:
+          Control: Text@0.0.51
+          Group: Group2_8
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+            Y: =20
+      - Icon1_29:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_8
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+            Y: =20
+      - LblPermistr_11:
+          Control: Label@2.5.1
+          Group: Group2_8
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Analyse des Risques à la Tache"
+            Width: =352
+            X: =150
+            Y: =20
+      - Icon1_30:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_8
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =0
+            X: =513
+            Y: =20
+      - Image5_11:
+          Control: Image@2.2.3
+          Group: Group2_8
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Height: =115.16
+            Image: =R
+            Width: =164
+            Y: =20
+      - Label7_4:
+          Control: Label@2.5.1
+          Group: Group2_8
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisART
+            Width: =266
+            X: =502
+            Y: =20

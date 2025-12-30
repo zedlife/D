@@ -1,0 +1,319 @@
+Screens:
+  Permis_TR2:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        = Collection_PTR;
+        If(IsBlank(NumeroART)=false, UpdateContext({Tmp_RefART: NumeroART})  && Lbl_RefART.DisplayMode.View, UpdateContext({Tmp_RefART:""}));
+
+        CheckboxEner.DisplayMode.Edit
+
+
+    Children:
+      - Lbl_RefART:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderRadius: =10
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =49.48
+            Size: =31.49
+            Text: =Tmp_RefART
+            Width: =392
+            X: =364
+            Y: =285.21
+      - RectQuickActionBar1_3:
+          Control: Rectangle@2.3.0
+          Group: Group2_3
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_3:
+          Control: Text@0.0.51
+          Group: Group2_3
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Icon1_6:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_3:
+          Control: Label@2.5.1
+          Group: Group2_3
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =74.68
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: ="PERMIS DE TRAVAIL"
+            Width: =287
+            X: =191.16
+            Y: =11.7
+      - Icon1_7:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478.45
+      - Image5_3:
+          Control: Image@2.2.3
+          Group: Group2_3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =121.46
+            Image: =R
+            Width: =150
+            Y: =7.2
+      - Section1_2:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(15, 84, 140, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =51.28
+            Size: =26.99
+            Text: |-
+              ="SECTION 2: ANNEXES REQUIS"
+            Width: =768
+            Y: =90.87
+      - Lbl_duree_TR_1:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            FontUnderline: =true
+            Height: =80.97
+            Size: =24
+            Text: ="ANALYSE DE RISQUE"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =294
+            X: =203
+            Y: =197.04
+      - Btn_home_5:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(Permis_TR)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: "=\n//La collection TempEnerDang est créée à chaque changement de choix dans la liste déroulante ComboboxCanvas2... Jeter un oeil dans propriété OnChange de la liste\n\n// Vérification des validations des champs obligatoires\nIf(\n    CheckboxMDP.Checked && Lbl_RefMOP.Text = Blank(),\n    Notify(\n        \"Veuillez remplir la Ref du mode opératoire\",\n        NotificationType.Error,\n        2000\n    ),\n    CheckboxPDP.Checked && Lbl_RefPDP.Text = Blank(),\n    Notify(\n        \"Veuillez remplir la Ref du plan de prévention\",\n        NotificationType.Error,\n        2000\n    ),\n    CheckboxEner.Checked && IsEmpty(ComboboxCanvas2.SelectedItems),\n    Notify(\n        \"Veuillez  selectionner les energies dangereuses\",\n        NotificationType.Error,\n        2000\n    ),\n    // Logique pour gérer les cas où des cases sont cochées\n    If(\n        CheckboxEner.Checked,\n        // Cas 1: \"Autres\" est sélectionné mais le champ texte est vide\n        If(\n            !IsBlank(\n                LookUp(\n                    ComboboxCanvas2.SelectedItems,\n                    Value = \"Autres\",\n                    ThisRecord.Value\n                )\n            ) && Lbl_AutreEnerDang.Value = \"\",\n            Notify(\n                \"Veuillez remplir autre energie dangereuse\",\n                NotificationType.Error,\n                2000\n            ),\n            // Cas 2: Traitement normal (que \"Autres\" soit sélectionné ou non)\n            UpdateContext(\n                {\n                \n                    // Patch seulement si \"Autres\" est sélectionné\n                    PatchCollTempEnerDang: If(\n                        !IsBlank(\n                            LookUp(\n                                TempEnerDang,\n                                Value = \"Autres\"\n                            )\n                        ),\n                        Patch(\n                            TempEnerDang,\n                            LookUp(\n                                TempEnerDang,\n                                Value = \"Autres\"\n                            ),\n                            {Value: Lbl_AutreEnerDang.Value}\n                        ),\n                        // Si \"Autres\" n'est pas sélectionné, ne pas faire de patch spécifique\n                        Blank()\n                    ),\n                    PatchCollPTR: Patch(\n                        Collection_PTR,\n                        LookUp(\n                            Collection_PTR,\n                            ID_PTR = 1\n                        ),\n                        {\n                            Ref_ART: Lbl_RefART.Text,\n                            Ref_Mop: Lbl_RefMOP.Text,\n                            Ref_Pdp: Lbl_RefPDP.Text,\n                            Lst_EnergDang: Concat(\n                                TempEnerDang,\n                                \" - \" & Value\n                            ),\n                            Ref_BonCons: If(IsBlank(Lbl_RefBonCons.Text)&&CheckboxEner.Checked,\"En attente\",Lbl_RefBonCons.Text)\n                        }\n                    ),\n                    NextScreen: Navigate(\n                        Permis_TR3,\n                        ScreenTransition.Cover\n                    )\n                }\n            )\n        ),\n        // NOUVELLE LOGIQUE: Cas où aucune case Énergie n'est cochée\n        If(\n            CheckboxMDP.Checked || CheckboxPDP.Checked,\n            // Si MDP ou PDP est coché, patch avec les données disponibles\n            UpdateContext(\n                {\n                    PatchCollPTR: Patch(\n                        Collection_PTR,\n                        LookUp(\n                            Collection_PTR,\n                            ID_PTR = 1\n                        ),\n                        {\n                            Ref_ART: Tmp_RefART,\n                            Ref_Mop: Lbl_RefMOP.Text,\n                            Ref_Pdp: Lbl_RefPDP.Text,\n                            Lst_EnergDang: \"\", // Pas d'énergie dangereuse sélectionnée\n                            Ref_BonCons: If(IsBlank(Lbl_RefBonCons.Text)&&CheckboxEner.Checked,\"En attente\",Lbl_RefBonCons.Text)\n                        }\n                    ),\n                    NextScreen: Navigate(\n                        Permis_TR3,\n                        ScreenTransition.Cover\n                    )\n                }\n            ),\n            // Si AUCUNE case n'est cochée, naviguer simplement vers l'écran suivant\n            UpdateContext(\n                {   \n                    PatchCollPTR: Patch(\n                        Collection_PTR,\n                        LookUp(\n                            Collection_PTR,\n                            ID_PTR = 1\n                        ),\n                        {\n                            Ref_ART: Tmp_RefART\n                        }\n                    ),\n                    NextScreen: Navigate(\n                        Permis_TR3,\n                        ScreenTransition.Cover\n                    )\n                }\n            )\n        )\n    )\n);\n\nPatchCollTempEnerDang;\nPatchCollPTR;\nNextScreen;\n"
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - CheckboxPDP:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            Font: =Font.'Open Sans'
+            FontSize: =30
+            Height: =48
+            Label: ="Plan de prévention"
+            OnSelect: =Reset(Lbl_RefPDP)
+            Width: =358
+            X: =6
+            Y: =367.98
+      - CheckboxMDP:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =37.79
+            Label: ="Mode opératoire"
+            OnSelect: =Reset(Lbl_RefMOP)
+            Width: =325
+            X: =6
+            Y: =439.06
+      - Lbl_RefPDP:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =57.58
+            HintText: ="N° Ref ✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =26
+            Visible: =CheckboxPDP.Checked
+            Width: =394
+            X: =362
+            Y: =358.98
+      - Lbl_RefMOP:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =58.48
+            HintText: ="N° Ref ✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =26
+            Visible: =CheckboxMDP.Checked
+            Width: =392
+            X: =364
+            Y: =426.46
+      - Lbl_duree_TR_2:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            FontUnderline: =true
+            Height: =80.97
+            Size: =24
+            Text: ="RISQUES PARTICULIERS ASSOCIES 1/2"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =472
+            X: =135
+            Y: =517
+      - CheckboxEner:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =84.57
+            Label: ="Energies dangereuses (Si ""Oui"", cochez)"
+            OnCheck: =
+            OnSelect: =Reset(ComboboxCanvas2)
+            OnUncheck: =
+            Width: =356
+            X: =6
+            Y: =609
+      - ComboboxCanvas2:
+          Control: ComboBox@0.0.51
+          Properties:
+            Appearance: ='ComboboxCanvas.Appearance'.Outline
+            FontSize: =26
+            Height: =57.58
+            InputTextPlaceholder: ="Selectionnez"
+            Items: =["Electrique", "Mécanique", "Hydraulique","Pneumatique", "Chimique", "Potentielle" , "Radiations", "Autres"]
+            OnChange: |-
+              =Reset(Lbl_AutreEnerDang);ClearCollect(
+                                      TempEnerDang,
+                                      ComboboxCanvas2.SelectedItems
+                                  )
+            Required: =CheckboxEner.Checked
+            SelectMultiple: =true
+            Visible: =CheckboxEner.Checked
+            Width: =326
+            X: =364
+            Y: =618
+      - Lbl_AutreEnerDang:
+          Control: TextInput@0.0.54
+          Properties:
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            BorderColor: =RGBA(15, 84, 140, 1)
+            BorderRadius: =15
+            BorderThickness: =1
+            FontSize: =30
+            Height: =70
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Précisez autre✏️"
+            Required: =ComboboxCanvas2.Selected.Value = "Autres"
+            Visible: =CheckboxEner.Checked && !IsEmpty(Filter(ComboboxCanvas2.SelectedItems, Value="Autres"))
+            Width: =578
+            X: =87
+            Y: =723
+      - Lbl_RefBonCons:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 84, 140, 1)
+            BorderThickness: =1
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =61
+            HintText: ="Entrez ref  bon de consignation ✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            RadiusBottomLeft: =15
+            RadiusBottomRight: =15
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Size: =25
+            Visible: =CheckboxEner.Checked
+            Width: =575
+            X: =90
+            Y: =820
+      - Label7_11:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPTR
+            Width: =271
+            X: =497
+      - CheckboxART:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            Height: =45.89
+            Size: =30
+            Text: ="Analyse des risques"
+            Weight: ='TextCanvas.Weight'.Regular
+            Width: =319
+            X: =24
+            Y: =288.81

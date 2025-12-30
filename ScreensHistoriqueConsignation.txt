@@ -1,0 +1,364 @@
+Screens:
+  ScreenHistorique_Consignation:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =UpdateContext({CodeColor: RGBA(0, 128, 0, 1)});
+
+        If(Body1_13.Text = "Cloture", Btn_exploitant_19.DisplayMode.Disabled)
+    Children:
+      - Label5_14:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(9, 33, 98, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =91.77
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: = User().FullName
+            Width: =325
+            X: =412
+            Y: =21.59
+      - Icon5_7:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =63.88
+            Icon: =Icon.ArrowLeft
+            OnSelect: =Navigate(ScreenSelection)
+            Width: =73
+            X: =40
+            Y: =35.99
+      - Gallery1_3:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_ThreeTextVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =4
+            Height: =962.69
+            Items: =SortByColumns(Filter('Bon de consignation', Now() > DateAdd(DateDebutTravaux_BonCons, 24, TimeUnit.Hours)  && 'Créé par'.Email = User().Email ),"ID",SortOrder.Descending )
+            TemplateSize: =961.79
+            Width: =764
+            X: =4
+            Y: =240.22
+          Children:
+            - Rectangle5_3:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(0, 18, 107, 1)
+                  Height: =961.79
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.IsSelected
+                  Width: =4
+            - Rectangle6_3:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  ContentLanguage: =
+                  DisplayMode: =DisplayMode.View
+                  Fill: =RGBA(247, 247, 247, 1)
+                  FocusedBorderThickness: =10
+                  Height: =891.61
+                  OnSelect: =Select(Parent)
+                  Width: =719
+                  X: =26
+                  Y: =13.5
+            - Title3_3:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(9, 33, 98, 1)
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =53.08
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =35.99
+                  Text: =ThisItem.IDPermis_BonCons
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =678
+                  X: =37
+                  Y: =28.79
+            - Subtitle2_3:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(39, 113, 194, 1)
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Bold)
+                  Height: =180.84
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =25.19
+                  Text: =ThisItem.DescriptifTravaux_BonCons
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =656
+                  X: =48
+                  Y: =103.47
+            - TextCanvas4_71:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =RGBA(0, 0, 0, 1)
+                  Height: =97
+                  Size: =33.29
+                  Text: ="N° Permis de travail associé:"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =403
+                  X: =40
+                  Y: =275
+            - TextCanvas4_72:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =RGBA(0, 0, 0, 1)
+                  Height: =47
+                  Size: =33.29
+                  Text: =ThisItem.IDPermisTravail_BonCons
+                  Weight: ='TextCanvas.Weight'.Regular
+                  Width: =323
+                  X: =392
+                  Y: =300
+            - TextCanvas4_73:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =RGBA(0, 0, 0, 1)
+                  Height: =53.98
+                  Size: =33.29
+                  Text: ="Localisation:"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =226
+                  X: =40
+                  Y: =388
+            - TextCanvas4_74:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =RGBA(0, 0, 0, 1)
+                  Height: =85.47
+                  Size: =33.29
+                  Text: =ThisItem.LieuTravaux_BonCons
+                  Weight: ='TextCanvas.Weight'.Regular
+                  Width: =465
+                  X: =266
+                  Y: =388
+            - TextCanvas4_75:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =RGBA(0, 0, 0, 1)
+                  Height: =52.18
+                  Size: =33.29
+                  Text: |-
+                    ="Debut des travaux: "
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =353
+                  X: =40
+                  Y: =473
+            - Body1_11:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  Height: =42
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =25.19
+                  Text: =ThisItem.DateDebutTravaux_BonCons
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =316
+                  X: =388
+                  Y: =483
+            - TextCanvas4_76:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =RGBA(0, 0, 0, 1)
+                  Height: =52.18
+                  Size: =33.29
+                  Text: |-
+                    ="Expire le : "
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =353
+                  X: =40
+                  Y: =555
+            - Body1_12:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  Height: =54
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =25.19
+                  Text: =DateAdd(ThisItem.DateDebutTravaux_BonCons, 24, TimeUnit.Hours)
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =357
+                  X: =298
+                  Y: =565
+            - TextCanvas4_77:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =RGBA(0, 0, 0, 1)
+                  Height: =51.28
+                  Size: =33.29
+                  Text: ="Statut:"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =131
+                  X: =40
+                  Y: =639
+            - Body1_13:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =Color.Black
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Bold)
+                  Height: =51.28
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =25.19
+                  Text: =If(Now() < DateAdd(ThisItem.DateDebutTravaux_BonCons, 24, TimeUnit.Hours),  "✅ Valide", "❌ Expiré")
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =272
+                  X: =287
+                  Y: =641
+            - TextCanvas4_78:
+                Control: Text@0.0.51
+                Properties:
+                  ContentLanguage: =
+                  FontColor: =Color.Black
+                  Height: =56.68
+                  Size: =33.29
+                  Text: ="Chargé des travaux:"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =400
+                  X: =40
+                  Y: =723
+            - Body1_14:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  Height: =116.96
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =25.19
+                  Text: =ThisItem.NomChargeTravaux_BonCons
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =691
+                  X: =40
+                  Y: =776
+            - Btn_exploitant_18:
+                Control: Button@0.0.45
+                Properties:
+                  Align: =Align.Center
+                  BasePaletteColor: =RGBA(250, 228, 82, 1)
+                  BorderRadius: =200
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  FontSize: =25
+                  Height: =69.28
+                  Icon: ="Dismiss"
+                  Layout: ='ButtonCanvas.Layout'.IconAfter
+                  OnSelect: |+
+                    =Set(PermisAcloturer, Title3_3.Text);Reset(Lbl_Condition) ;Navigate(Permis_TRRevalidation, ScreenTransition.CoverRight); ClearCollect(Coll_Revalidation_PTR,{Emp: Lbl_SignXploitant_PTR_2.Image, Char: Lbl_SignXploitant_PTR_2.Image, Emp2: Lbl_SignXploitant_PTR_3.Image, Char2: Lbl_SignXploitant_PTR_3.Image});
+
+
+                  Text: ="REVALIDER"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Visible: =If(Body1_13.Text= "Suspendu", true,false)
+                  Width: =208
+                  X: =If(Body1_13.Text= "Suspendu",261,537)
+                  Y: =798.94
+            - Btn_exploitant_19:
+                Control: Button@0.0.45
+                Properties:
+                  Align: =Align.Center
+                  BasePaletteColor: =RGBA(8, 222, 8, 1)
+                  BorderRadius: =200
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  FontSize: =25
+                  Height: =64.78
+                  Icon: ="ArrowClockwise"
+                  Layout: ='ButtonCanvas.Layout'.IconAfter
+                  OnSelect: |-
+                    =Reset(Lbl_SignChargTR_PTR_1);Set(PermisAcloturer, Title3_3.Text);Navigate(Permis_TRFin, ScreenTransition.CoverRight);
+                    Reset(Lbl_SignChargTR_PTR_1);
+                  Text: ="CLOTURER"
+                  Visible: =If(Body1_13.Text= "Valide", true,false)
+                  Width: =208
+                  X: =If(Body1_13.Text= "Valide", 120,24)
+                  Y: =802.54
+            - Btn_exploitant_20:
+                Control: Button@0.0.45
+                Properties:
+                  Align: =Align.Center
+                  BasePaletteColor: =RGBA(249, 83, 109, 1)
+                  BorderRadius: =200
+                  ContentLanguage: =
+                  Font: =Font.'Open Sans'
+                  FontSize: =25
+                  Height: =63.88
+                  Icon: ="Dismiss"
+                  Layout: ='ButtonCanvas.Layout'.IconAfter
+                  OnSelect: |+
+                    =Navigate(PermisTR_exploitant, ScreenTransition.CoverRight);
+                     ClearCollect(Coll_Suspenssion_PTR,{Emp: Lbl_SignXploitant_PTR_4.Image, Char: Lbl_SignXploitant_PTR_2.Image, Emp2: Lbl_SignXploitant_PTR_3.Image, Char2: Lbl_SignXploitant_PTR_3.Image});
+
+                    Reset(Lbl_CauseSus);Set(PermisAcloturer, Title3.Text);Navigate(Permis_TRSuspenssion, ScreenTransition.CoverRight);
+
+
+
+
+                  Text: ="SUSPENDRE"
+                  Visible: =If(Body1_13.Text= "Valide", true,false)
+                  Width: =233
+                  X: =408
+                  Y: =802.54
+            - Separator3_3:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =0
+                  OnSelect: =Select(Parent)
+                  Width: =764
+                  Y: =961.79

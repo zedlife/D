@@ -1,0 +1,441 @@
+Screens:
+  Permis_TR:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =
+        If(NumeroART ="", UpdateContext({ShowPop_ArtRequis: true}),  UpdateContext({ShowPop_ArtRequis: false}) );
+        // UpdateContext({ShowPop_ArtRequis: false});;
+
+        UpdateContext({RequiredART: NumeroART});UpdateContext({ShowPop_ArtRequis:IsBlank(NumeroART)});
+        If(IsBlank(NumeroART)=false, UpdateContext({Tmp_RefART: NumeroART})  && Lbl_RefART.DisplayMode.View, UpdateContext({Tmp_RefART:""}) && Lbl_RefART.DisplayMode.Edit);
+        //Collection_ART;;
+        //Collection_ART;;
+        UpdateContext({ClickBackToHome: 0})
+
+    Children:
+      - Btn_home_1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: |-
+              =
+
+              UpdateContext({ClickBackToHome: ClickBackToHome +1});If(ClickBackToHome < 2, Notify(" Vous allez perdre le permis en cours si vous sortez. Appuyez retour si vous etes sur ", NotificationType.Warning, 2000),ClickBackToHome = 2, Back(ScreenTransition.UnCover));
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Section1:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(15, 84, 140, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =44.09
+            Size: =26.99
+            Text: |-
+              ="SECTION 1: INFORMATIONS GENERALES"
+            Width: =768
+            Y: =90.87
+      - RectQuickActionBar1_1:
+          Control: Rectangle@2.3.0
+          Group: Group2_1
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_1:
+          Control: Text@0.0.51
+          Group: Group2_1
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - LblPermistr_1:
+          Control: Label@2.5.1
+          Group: Group2_1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: ="PERMIS DE TRAVAIL"
+            Width: =271
+            X: =168
+      - Icon1_3:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - Icon1_2:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478.45
+      - Image5_1:
+          Control: Image@2.2.3
+          Group: Group2_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =121.46
+            Image: =R
+            Width: =150
+            Y: =7.2
+      - Lbl_date_dbt_TR:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =71.08
+            Size: =26.99
+            Text: ="Début des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =331
+            X: =20
+            Y: =138.55
+      - Lbl_duree_TR:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =80.97
+            Size: =26.99
+            Text: ="Durée prévue  (H):"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =294
+            X: =411
+            Y: =134.96
+      - Lbl_lieu_TR:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =85.47
+            Size: =26.99
+            Text: ="Localisation des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =271
+            X: =20
+            Y: =293.3
+      - Lbl_eqt_TR:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =80.97
+            Size: =26.99
+            Text: ="Equipement(s) concerné(s):"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =319
+            X: =418
+            Y: =297.8
+      - Lbl_descript_TR:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =71.08
+            Size: =26.99
+            Text: ="Descriptif des travaux:"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =409
+            X: =88
+            Y: =507.43
+      - Lbl_DureePrevue_PTR:
+          Control: NumberInput@2.9.12
+          Properties:
+            AccessibleLabel: ="Renseigner la durée prévue des travaux en heure"
+            Appearance: ='NumberInput.Appearance'.Outline
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            FontSize: =35
+            Height: =58.48
+            Max: =336
+            Min: =1
+            Precision: ='NumberInput.Precision'.'1'
+            Value: =24
+            Width: =151
+            X: =447
+            Y: =205.13
+      - DatePickerDebutTR_PTR:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =58.48
+            IconBackground: =RGBA(56, 96, 178, 1)
+            IconFill: =RGBA(255, 255, 255, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =22.49
+            Width: =331
+            X: =20
+            Y: =203.33
+      - Lbl_Localisation_PTR:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =LookUp(ART, IDPermis_ART = NumeroART, ThisRecord.LieuTravaux)
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Open Sans'
+            Height: =145
+            HintText: |-
+              ="EX: Z.I; 522; ..."
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Mode: =TextMode.MultiLine
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =22.49
+            Width: =310
+            X: =20
+            Y: =378.78
+      - Lbl_Descript_PTR:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Clear: =true
+            Default: =LookUp(ART, IDPermis_ART = NumeroART, ThisRecord.Designation_Tache)
+            Font: =Font.'Open Sans'
+            Height: =196.14
+            HintText: ="Faites une description brève des travaux"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Mode: =TextMode.MultiLine
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Reset: =true
+            Size: =19.79
+            Width: =592
+            X: =88
+            Y: =589.31
+      - Lbl_lieu_TR_1:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =140.35
+            Size: =26.99
+            Text: ="Entité executant les travaux (département, groupe, entreprise sous-traitante,...):"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =664
+            X: =80
+            Y: =785.44
+      - Lbl_Entite_PTR:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =75.58
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =22.49
+            Width: =608
+            X: =88
+            Y: =910.5
+      - Icon1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: |+
+              =
+
+              If(Lbl_DureePrevue_PTR.Value = Blank(), Notify("Veuillez remplir la duree prévue des travaux",NotificationType.Error, 2000), Lbl_Eqts_Concernes_PTR.Text = Blank(),  Notify("Veuillez remplir les équipements concernés",NotificationType.Error, 2000), Lbl_Entite_PTR.Text= Blank(),  Notify("Veuillez remplir l'entité executant les travaux",NotificationType.Error, 2000), UpdateContext({PatchCollPTR: Patch(Collection_PTR, LookUp(Collection_PTR, ID_PTR = 1), {DateDebut_TR: DatePickerDebutTR_PTR.SelectedDate, Localisation_TR: Lbl_Localisation_PTR.Text, Eqts_Concernes: Lbl_Eqts_Concernes_PTR.Text, Descript_TR: Lbl_Descript_PTR.Text, Entite_TR: Lbl_Entite_PTR.Text, DureePrevue: Lbl_DureePrevue_PTR.Value}), NextScreen: Navigate(Permis_TR2, ScreenTransition.Cover)}));
+
+              PatchCollPTR;
+              NextScreen;
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - Lbl_Eqts_Concernes_PTR:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =73.78
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =22.49
+            Width: =280
+            X: =400
+            Y: =378.78
+      - Label7_5:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPTR
+            Width: =271
+            X: =497
+      - RectanglePop2_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 0)
+            BorderStyle: =BorderStyle.Dotted
+            Fill: =RGBA(0, 0, 0, 0.7)
+            Height: =1229
+            Visible: =ShowPop_ArtRequis
+            Width: =768
+      - gridPop2_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =10
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =771.95
+            Visible: =ShowPop_ArtRequis
+            Width: =737
+            X: =14
+            Y: =278.01
+      - LabelPop2_3:
+          Control: HtmlViewer@2.1.0
+          Group: GroupPopUP
+          Properties:
+            BorderColor: =RGBA(17, 61, 15, 1)
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Open Sans'
+            Height: =380.58
+            HtmlText: ="Une <b><font color=green>Analyse de Risque à la Tache</font></b> est requise pour faire un <b><font color=blue>Permis de travail</font></b>. Cliquez sur <b><font color=green>'FAIRE L'ANALYSE'</font></b>  pour <b>faire l'ART requis </b>ou sur <b><font color=red> 'ABANDONNER'</font></b> pour <b>sortir</>"
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            Size: =31.49
+            Visible: =ShowPop_ArtRequis
+            Width: =686
+            X: =42
+            Y: =431.86
+      - IconPop2_warn_3:
+          Control: Classic/Icon@2.5.0
+          Group: GroupPopUP
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(224, 86, 6, 1)
+            Height: =132.26
+            Icon: =Icon.Warning
+            Visible: =ShowPop_ArtRequis
+            Width: =671
+            X: =51
+            Y: =296
+      - IconPop2_Cancel_3:
+          Control: Classic/Icon@2.5.0
+          Group: GroupPopUP
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 0, 0, 1)
+            Height: =107.07
+            Icon: =Icon.CancelBadge
+            OnSelect: =Navigate(ScreenPermis)
+            Visible: =ShowPop_ArtRequis
+            Width: =296
+            X: =34
+            Y: =852.92
+      - TextCanvas2_6:
+          Control: Text@0.0.51
+          Group: GroupPopUP
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(255, 0, 0, 1)
+            Height: =53.08
+            Size: =35.99
+            Text: ="ABONDONNER"
+            Visible: =ShowPop_ArtRequis
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =330
+            X: =51
+            Y: =975.28
+      - TextCanvas2_7:
+          Control: Text@0.0.51
+          Group: GroupPopUP
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(54, 176, 75, 1)
+            Height: =68.38
+            Size: =35.99
+            Text: ="FAIRE L'ANALYSE"
+            Visible: =ShowPop_ArtRequis
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =361
+            X: =386
+            Y: =973.48
+      - IconPop2_Accept_3:
+          Control: Classic/Icon@2.5.0
+          Group: GroupPopUP
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =113.36
+            Icon: =Icon.CheckBadge
+            OnSelect: |+
+              =
+
+              If(IsBlank(LookUp(ART, ID = Max(ART, ID), ThisRecord.IDPermis_ART))= true, UpdateContext({Dernier_numero_permis_ART: 1}),UpdateContext({Dernier_numero_permis_ART: Value(Last(Split(LookUp(ART, ID = Max(ART, ID), ThisRecord.IDPermis_ART), "/")).Value) +1}) 
+              );
+              Set(VarID,1); Set(RandomPermisART, "DT/GEO/ART/"&Dernier_numero_permis_ART);Navigate(ScreenART,ScreenTransition.Cover);ClearCollect(Collection_ART,{ID_Session_ART:Text(VarID),IDPermis_ART:"",Designation_TacheART:"",Localisation:"",EntrepriseChargTR_ART:"",DateDebut_ART:"",ART_requis:"",EtpTravail_ART:"",DateValidation_ART:"",HeureValidation_ART:"",NomEmploye_ART:"",SignEmploye_ART:"",ChargTR_ART:"",SignChargTR_ART:"", Suivi_ART:""});Reset(Lbl_Localisation_ART);Reset(Btn_Designation_ART);
+
+            Visible: =ShowPop_ArtRequis
+            Width: =213
+            X: =447
+            Y: =852.92
+      - Lbl_duree_TR_8:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(0, 0, 0, 0.48)
+            Height: =86
+            Size: =26.99
+            Text: |-
+              ="Max: 2 semaines"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =150
+            X: =618
+            Y: =189

@@ -1,0 +1,444 @@
+Screens:
+  Permis_TR3:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - RectQuickActionBar1_4:
+          Control: Rectangle@2.3.0
+          Group: Group2_4
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_4:
+          Control: Text@0.0.51
+          Group: Group2_4
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Icon1_8:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_4
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_4:
+          Control: Label@2.5.1
+          Group: Group2_4
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: ="PERMIS DE TRAVAIL"
+            Width: =274
+            X: =191.16
+      - Icon1_9:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_4
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478.45
+      - Image5_4:
+          Control: Image@2.2.3
+          Group: Group2_4
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =121.46
+            Image: =R
+            Width: =150
+            Y: =7.2
+      - Section1_3:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(15, 84, 140, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =46.78
+            Size: =26.99
+            Text: |-
+              ="SECTION 2: ANNEXES REQUIS"
+            Width: =767
+            Y: =90.87
+      - Lbl_RefEspCopnf:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =56.68
+            HintText: ="N° Permis  espace confiné✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =19.79
+            Visible: =CheckboxEspConf.Checked
+            Width: =370
+            X: =388
+            Y: =217.73
+      - CheckboxEspConf:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =36.89
+            Label: ="Travail en espace confiné"
+            Width: =405
+            Y: =226.73
+      - Lbl_RefFeu:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =43.19
+            HintText: ="N° Permis de Feu✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =19.79
+            Visible: =CheckboxFeu.Checked
+            Width: =324
+            X: =431
+            Y: =293.3
+      - CheckboxFeu:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =37.79
+            Label: ="Travaux par points chauds"
+            Width: =431
+            Y: =298.7
+      - Lbl_duree_TR_4:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            FontUnderline: =true
+            Height: =80.97
+            Size: =22.49
+            Text: ="RISQUES PARTICULIERS ASSOCIES 2/2"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =523
+            X: =116
+            Y: =128.66
+      - CheckboxDispSec:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =84.57
+            Label: ="Inhibition de dispositif de sécurité "
+            OnUncheck: =Reset(ComboboxDispSec)
+            Width: =405
+            Y: =446.25
+      - ComboboxDispSec:
+          Control: ComboBox@0.0.51
+          Properties:
+            Appearance: ='ComboboxCanvas.Appearance'.Outline
+            DefaultSelectedItems: =Blank()
+            FontSize: =25
+            Height: =57.58
+            InputTextPlaceholder: ="Selectionnez"
+            Items: =["Système d'arret d'urgence", "Détecteur de feu/ fumée", "Système d'extinction (RIA, Splinkler, ...)","Réseau d'eau incendie", "Douche de sécurité / Lave oeil", "Système d'alarme" , "Autres"]
+            OnChange: =ClearCollect(TempDispSec, ComboboxDispSec.SelectedItems)
+            Required: =CheckboxDispSec.Checked
+            SelectMultiple: =true
+            Visible: =CheckboxDispSec.Checked
+            Width: =326
+            X: =397
+            Y: =455.25
+      - Lbl_AutreDispSec:
+          Control: TextInput@0.0.54
+          Properties:
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            FontSize: =30
+            Height: =58.48
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Précisez autre"
+            Required: =ComboboxDispSec.Selected.Value = "Autres"
+            Visible: =CheckboxDispSec.Checked && ComboboxDispSec.Selected.Value = "Autres"
+            Width: =662
+            X: =29
+            Y: =530.83
+      - Btn_home_6:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(Permis_TR2)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_10:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: |+
+              =/*Navigate(Permis_TR4; ScreenTransition.Cover);;
+
+              If(CheckboxEspConf.Checked;Patch(Collection_PTR; LookUp(Collection_PTR; ID_PTR = 1); {Ref_EspConf: Lbl_RefEspCopnf.Text}) );;
+              If(CheckboxFeu.Checked;Patch(Collection_PTR; LookUp(Collection_PTR; ID_PTR = 1); {Ref_Feu: Lbl_RefFeu.Text}) );;
+              If(CheckboxExc.Checked;Patch(Collection_PTR; LookUp(Collection_PTR; ID_PTR = 1); {Ref_Excav: Lbl_RefExcav.Text}) );;
+
+
+
+
+              ClearCollect(TempEnerDang; {Value:""});;
+              If(CheckboxDispSec.Checked;ClearCollect(TempDispSec; ComboboxDispSec.SelectedItems));;
+              If(CheckboxDispSec.Checked;Patch(TempDispSec; LookUp(TempDispSec; Value = "Autres");{Value: Lbl_AutreDispSec.Value} ));;
+
+
+              If(CheckboxDispSec.Checked;Patch(Collection_PTR; LookUp(Collection_PTR; ID_PTR = 1); {Lst_DispSec: Concat(TempDispSec; " - "& Value); Ref_Levage:Lbl_RefLevage.Text; Ref_Autre:Lbl_AutrePermis.Text}) );;
+
+
+              If(CheckboxLevage.Checked; Patch(Collection_PTR; LookUp(Collection_PTR; ID_PTR=1); {Ref_Levage:Lbl_RefLevage.Text}));;
+
+              If(CheckboxAutre.Checked; Patch(Collection_PTR; LookUp(Collection_PTR; ID_PTR=1); {Ref_Autre:Lbl_AutrePermis.Text}));;*/
+
+              /*
+
+              If(CheckboxDispSec.Checked && IsEmpty(ComboboxDispSec.SelectedItems); Notify("Veuillez  selectionner les dispositifs de sécurité";NotificationType.Error; 2000);If( !IsBlank(LookUp(ComboboxDispSec.SelectedItems; Value = "Autres"; ThisRecord.Value)) && Lbl_AutreDispSec.Value = "";  Notify("Veuillez remplir autre dispositif de sécurité";NotificationType.Error; 2000); UpdateContext({CreationCollTempEnerDang: ClearCollect(TempEnerDang; {Value:""});Creation1CollTempEnerDang: ClearCollect(TempDispSec; ComboboxDispSec.SelectedItems);PatchCollTempEnerDang: Patch(TempDispSec; LookUp(TempDispSec; Value = "Autres");{Value: Lbl_AutreDispSec.Value} ); PatchCollPTR:Patch(Collection_PTR; LookUp(Collection_PTR; ID_PTR = 1); {Lst_DispSec: Concat(TempDispSec; " - "& Value); Ref_Levage:Lbl_RefLevage.Text; Ref_Autre:Lbl_AutrePermis.Text; Ref_EspConf: Lbl_RefEspCopnf.Text; Ref_Feu: Lbl_RefFeu.Text; Ref_Excav: Lbl_RefExcav.Text}); NextScreen: Navigate(Permis_TR4; ScreenTransition.Cover) })));;
+
+              CreationCollTempEnerDang;;
+              Creation1CollTempEnerDang;;
+              PatchCollTempEnerDang;;
+              PatchCollPTR;;
+              NextScreen;;
+              */
+
+
+              // Validation des dispositifs de sécurité sélectionnés
+              If(
+                  // Si la checkbox est cochée mais aucune sélection dans la combobox
+                  CheckboxDispSec.Checked && IsEmpty(ComboboxDispSec.SelectedItems),
+                  Notify(
+                      "Veuillez sélectionner les dispositifs de sécurité",
+                      NotificationType.Error,
+                      2000
+                  ),
+
+                  // Sinon, si "Autres" est sélectionné dans la liste mais que le champ associé est vide
+                  If(
+                      !IsBlank(
+                          LookUp(
+                              ComboboxDispSec.SelectedItems,
+                              Value = "Autres",
+                              ThisRecord.Value
+                          )
+                      ) && Lbl_AutreDispSec.Value = "",
+                      Notify(
+                          "Veuillez remplir autre dispositif de sécurité",
+                          NotificationType.Error,
+                          2000
+                      ),
+
+                      // Sinon, traitement normal : patch des données
+                      UpdateContext(
+                          {
+
+                              // Mise à jour de la valeur "Autres" dans TempDispSec si présent
+                              PatchCollTempEnerDang: If(
+                                  !IsBlank(
+                                      LookUp(
+                                          TempDispSec,
+                                          Value = "Autres"
+                                      )
+                                  ),
+                                  Patch(
+                                      TempDispSec,
+                                      LookUp(
+                                          TempDispSec,
+                                          Value = "Autres"
+                                      ),
+                                      {Value: Lbl_AutreDispSec.Value}
+                                  ),
+                                  Blank()
+                              ),
+
+                              // Patch dans la collection principale Collection_PTR
+                              PatchCollPTR: Patch(
+                                  Collection_PTR,
+                                  LookUp(
+                                      Collection_PTR,
+                                      ID_PTR = 1
+                                  ),
+                                  {
+                                      // Concaténation des dispositifs de sécurité sélectionnés
+                                      Lst_DispSec: Concat(TempDispSec, " - " & Value),
+
+                                      // Pour chaque référence, si le label est vide et checkbox cochée, patcher "En attente", sinon la valeur du label
+                                      Ref_Levage: If(CheckboxLevage.Checked && IsBlank(Lbl_RefLevage.Text), "En attente", Lbl_RefLevage.Text),
+                                      Ref_Hauteur: If(CheckboxHauteur.Checked && IsBlank(Lbl_RefHauteur.Text), "En attente", Lbl_RefHauteur.Text),
+                                      Ref_EspConf: If(CheckboxEspConf.Checked && IsBlank(Lbl_RefEspCopnf.Text), "En attente", Lbl_RefEspCopnf.Text),
+                                      Ref_Feu: If(CheckboxFeu.Checked && IsBlank(Lbl_RefFeu.Text), "En attente", Lbl_RefFeu.Text),
+                                      Ref_Excav: If(CheckboxExc.Checked && IsBlank(Lbl_RefExcav.Text), "En attente", Lbl_RefExcav.Text),
+                                      Ref_Inhibition: If(CheckboxDispSec.Checked && IsBlank(Lbl_RefInhibitionDisp.Text), "En attente", Lbl_RefInhibitionDisp.Text)
+
+                                  }
+                              ),
+
+                              // Navigation vers l'écran suivant
+                              NextScreen: Navigate(Permis_TR4, ScreenTransition.Cover)
+                          }
+                      )
+                  )
+              );
+
+              // Exécution des actions contextuelles
+
+
+              PatchCollTempEnerDang;
+              PatchCollPTR;
+              NextScreen;
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - Lbl_RefExcav:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =43.19
+            HintText: ="N° Permis d'excavation✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =19.79
+            Visible: =CheckboxExc.Checked
+            Width: =374
+            X: =371
+            Y: =358.08
+      - CheckboxExc:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =39.59
+            Label: ="Excavation"
+            Width: =371
+            Y: =358.08
+      - Lbl_RefLevage:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =43.19
+            HintText: ="N° Permis de levage✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =19.79
+            Visible: =CheckboxLevage.Checked
+            Width: =374
+            X: =371
+            Y: =689.18
+      - CheckboxLevage:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =39.59
+            Label: ="Levage"
+            Width: =371
+            Y: =692.77
+      - Lbl_RefHauteur:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =43.19
+            HintText: ="N° Permis de levage✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =19.79
+            Visible: =CheckboxHauteur.Checked
+            Width: =374
+            X: =371
+            Y: =781.85
+      - CheckboxHauteur:
+          Control: CheckBox@0.0.30
+          Properties:
+            CheckboxSize: =30
+            FontSize: =30
+            Height: =39.59
+            Label: ="Travail en hauteur"
+            OnUncheck: =Reset(Lbl_RefHauteur)
+            Width: =371
+            Y: =785.44
+      - Label7_13:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPTR
+            Width: =271
+            X: =497
+      - Lbl_RefInhibitionDisp:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =43.19
+            HintText: ="Ref Inhibition de Dispositif✏️"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =19.79
+            Visible: =CheckboxDispSec.Checked
+            Width: =428
+            X: =29
+            Y: =608.2

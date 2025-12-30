@@ -1,0 +1,311 @@
+Screens:
+  Permis_TRRevalidation:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =UpdateContext({ClickValidation: 0})
+    Children:
+      - Icon1_48:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: |
+              =UpdateContext({ClickValidation: ClickValidation + 1});
+              If(
+                  ClickValidation < 2,
+                  Notify(
+                      " Cliquer une seconde fois pour confirmer ",
+                      NotificationType.Warning,
+                      2000
+                  )
+              );
+              /*If(
+                  ClickValidation = 2;
+                  Notify(
+                      "Permis à nouveau valide!";
+                      NotificationType.Success
+                  )
+              );;*/
+              If(ClickValidation = 2, Patch('Permis de travail', LookUp('Permis de travail', IDPermisTravail = PermisAcloturer), { DateRevalidation: Now(), ConditionRevalidation: Lbl_Condition.Value}));
+
+              If(
+                  ClickValidation = 2,
+                  Navigate(Permis_TRChangement)
+              );
+            Width: =104
+            X: =615
+            Y: =1075.15
+      - RectQuickActionBar1_19:
+          Control: Rectangle@2.3.0
+          Group: Group2_16
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_24:
+          Control: Text@0.0.51
+          Group: Group2_16
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Icon1_44:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_16
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_9:
+          Control: Label@2.5.1
+          Group: Group2_16
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: ="PERMIS DE TRAVAIL"
+            Width: =305
+            X: =165
+      - Icon1_45:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_16
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478.45
+      - Label7_21:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =PermisAcloturer
+            Width: =271
+            X: =497
+      - Image5_19:
+          Control: Image@2.2.3
+          Group: Group2_16
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =121.46
+            Image: =R
+            Width: =150
+            Y: =7.2
+      - Lbl_Condition:
+          Control: TextInput@0.0.54
+          Properties:
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            FontSize: =30
+            Height: =264.51
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Conditions de revalidation"
+            Required: =
+            Width: =703
+            X: =22
+            Y: =153.85
+      - Section1_17:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(15, 84, 140, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =44.09
+            Size: =26.99
+            Text: |-
+              ="SECTION 5: REVALIDATION DU PERMIS"
+            Width: =767
+            Y: =89.97
+      - Lbl_descript_TR_4:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =62.08
+            Size: =26.99
+            Text: ="Remplir chaque profil puis valider"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =614
+            X: =20
+            Y: =564.12
+      - ButtonValider_permis_10:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |
+              =Reset(Lbl_SignChargTR_PTR);
+              UpdateContext({ShowPop4: true, TmpText:"CHARGE TRAVAUX"})
+            Text: ="CHARGE DE TRAVAUX"
+            Width: =458
+            X: =142
+            Y: =861.02
+      - Btn_exploitant_5:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =123.26
+            Icon: ="Edit"
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: |+
+              =Reset(Lbl_SignXploitant_PTR); UpdateContext({TmpText:"EXPLOITANT", ShowPop4: true})
+
+
+
+
+
+
+
+            Text: ="EXPLOITANT"
+            Width: =458
+            X: =147
+            Y: =674.78
+      - Btn_home_17:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Reset(Lbl_Condition);Navigate(ScreenGestion, ScreenTransition.UnCover)
+            Width: =97
+            X: =53
+            Y: =1075.15
+      - RectanglePop2_1:
+          Control: Rectangle@2.3.0
+          Group: Group3_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 0)
+            BorderStyle: =BorderStyle.Dotted
+            Fill: =RGBA(0, 0, 0, 0.7)
+            Height: =1229
+            Visible: =ShowPop4
+            Width: =768
+      - gridPop2_1:
+          Control: Rectangle@2.3.0
+          Group: Group3_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =10
+            Fill: =RGBA(255, 255, 255, 1)
+            FocusedBorderThickness: =4
+            Height: =1071.55
+            Visible: =ShowPop4
+            Width: =760
+            Y: =89.97
+      - IconPop2_Cancel_1:
+          Control: Classic/Icon@2.5.0
+          Group: Group3_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 0, 0, 1)
+            Height: =174.54
+            Icon: =Icon.CancelBadge
+            OnSelect: |-
+              =UpdateContext({ShowPop4: false})
+            Visible: =ShowPop4
+            Width: =135
+            X: =20
+            Y: =986.98
+      - IconPop2_Accept_1:
+          Control: Classic/Icon@2.5.0
+          Group: Group3_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =179.94
+            Icon: =Icon.CheckBadge
+            OnSelect: |-
+              =UpdateContext({ShowPop4: false});
+
+              If(TmpText ="CHARGE TRAVAUX", UpdateContext({PatchColl:Patch(Coll_Revalidation_PTR,LookUp(Coll_Revalidation_PTR, !IsBlank(Char)),{Char: Lbl_SignXploitant_PTR_2.Image} ), ResetSign: Reset(Lbl_SignXploitant_PTR_2)}) , UpdateContext({PatchColl:Patch(Coll_Revalidation_PTR,LookUp(Coll_Revalidation_PTR, !IsBlank(Char)),{Emp: Lbl_SignXploitant_PTR_2.Image} ), ResetSign: Reset(Lbl_SignXploitant_PTR_2)}));
+
+              PatchColl;
+              ResetSign
+            Visible: =ShowPop4
+            Width: =134
+            X: =605
+            Y: =986.98
+      - Lbl_SignXploitant_PTR_2:
+          Control: PenInput@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =476.84
+            OnSelect: |-
+              =UpdateContext({VarTest: Lbl_SignXploitant_PTR_2.Image})
+            Size: =1.8
+            Visible: =ShowPop4
+            Width: =692
+            X: =30
+            Y: =485.84
+      - TextCanvas2_9:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =110.66
+            Size: =26.99
+            Text: =TmpText
+            VerticalAlign: =VerticalAlign.Middle
+            Visible: =ShowPop4
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =351
+            X: =14
+            Y: =117.86
+      - Lbl_ChargTR_PTR_2:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =If(TmpText ="CHARGE TRAVAUX", First(Split(LookUp('Permis de travail', IDPermisTravail = PermisAcloturer, ThisRecord.NomCharge_travaux), "-")).Value, First(Split(LookUp('Permis de travail', IDPermisTravail = PermisAcloturer, ThisRecord.NomEmploye), "-")).Value)
+            Font: =Font.'Open Sans'
+            Height: =98.97
+            HintText: ="Nom & Prenom"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            OnSelect: =
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Visible: =ShowPop4
+            Width: =739
+            X: =14
+            Y: =278.91

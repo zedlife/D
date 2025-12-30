@@ -1,0 +1,259 @@
+Screens:
+  PermisTR_ChargTravaux:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - RectQuickActionBar1_16:
+          Control: Rectangle@2.3.0
+          Group: Group2_13
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - TextCanvas4_16:
+          Control: Text@0.0.51
+          Group: Group2_13
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Image5_16:
+          Control: Image@2.2.3
+          Group: Group2_13
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Height: =115.16
+            Image: =R
+            Width: =164
+      - Icon1_40:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_13
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Color: =RGBA(9, 33, 98, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_16:
+          Control: Label@2.5.1
+          Group: Group2_13
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Analyse des Risques à la Tache"
+            Width: =328
+            X: =159
+      - Icon1_41:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_13
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478.45
+      - Section1_15:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(9, 33, 98, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =44.99
+            Size: =26.99
+            Text: |-
+              ="SECTION 3: VALIDATION"
+            Width: =767
+            Y: =90.87
+      - TextCanvas2_5:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            Height: =110.66
+            Size: =26.99
+            Text: ="CHARGE DES TRAVAUX"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Bold
+            Width: =351
+            X: =14
+            Y: =117.86
+      - Lbl_date_dbt_TR_45:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =50.38
+            Size: =31.49
+            Text: ="Le"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =43
+            X: =40
+            Y: =216.83
+      - DatePicker1_17:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Open Sans'
+            Height: =52.18
+            IconBackground: =RGBA(56, 96, 178, 1)
+            IconFill: =RGBA(255, 255, 255, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =26.99
+            Width: =296
+            X: =98
+            Y: =216.83
+      - Lbl_date_dbt_TR_46:
+          Control: Text@0.0.51
+          Properties:
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =50.38
+            Size: =31.49
+            Text: ="à"
+            VerticalAlign: =VerticalAlign.Middle
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =53
+            X: =439
+            Y: =218.63
+      - TextInput1_87:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Default: =Text(Now(), "hh:mm")
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Open Sans'
+            Height: =50.38
+            HintText: ="Heure (HH)"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =26.99
+            Width: =134
+            X: =518
+            Y: =218.63
+      - Lbl_ChargTR_PTR:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =First(Split(LookUp(ART, IDPermis_ART = NumeroART, ThisRecord.ChargeTravaux), "-")).Value
+            Font: =Font.'Open Sans'
+            Height: =98.97
+            HintText: ="Nom & Prenom"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            OnSelect: =
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Width: =739
+            X: =14
+            Y: =278.91
+      - Lbl_FonctionChargTR_PTR:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =Last(Split(LookUp(ART, IDPermis_ART = NumeroART, ThisRecord.ChargeTravaux), "-")).Value
+            Font: =Font.'Open Sans'
+            Height: =98.97
+            HintText: ="Fonction"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Width: =739
+            X: =14
+            Y: =395.87
+      - Lbl_MailChargTR_PTR:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =LookUp(ART, IDPermis_ART= NumeroART, ThisRecord.MailChargeTravaux)
+            Font: =Font.'Open Sans'
+            Height: =98.97
+            HintText: ="e-mail (johndoe1@domain.com)"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            OnChange: |-
+              =UpdateContext({ 
+                varEmailValide: IsMatch(Lbl_MailChargTR_PTR.Text, Match.Email) 
+              });
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Width: =739
+            X: =14
+            Y: =523.63
+      - Lbl_SignChargTR_PTR:
+          Control: PenInput@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =348.19
+            OnSelect: |-
+              =UpdateContext({VarTest: Lbl_SignChargTR_PTR.Image})
+            Size: =1.8
+            Width: =693
+            X: =40
+            Y: =652.29
+      - ButtonValider_permis_6:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =200
+            Font: =Font.'Open Sans'
+            FontSize: =25
+            Height: =69.28
+            OnSelect: "=\r\n\r\n\r\nIf(\r\n    \r\n    IsBlank(Lbl_ChargTR_PTR.Text), Notify(\"Veuillez remplir votre nom\", NotificationType.Error, 2000), IsBlank(Lbl_FonctionChargTR_PTR.Text), Notify(\"Veuillez remplir votre fonction\", NotificationType.Error, 2000), IsBlank(Lbl_MailChargTR_PTR.Text) || varEmailValide= false, Notify(\"Veuillez remplir une adresse E-mail valide\", NotificationType.Error, 2000),\r\n    \r\n    If(\r\n\r\n        Lbl_SignChargTR_PTR.Image <> VarTest, Notify(\"Signature obligatoire\", NotificationType.Error, 2000),Set(Verif_ChargeTR_Rempli,true)&& UpdateContext({ValidateScreen: Navigate(Permis_TR4, ScreenTransition.Cover), PatchCollART:Patch(Collection_PTR,LookUp(Collection_PTR,ID_Ref_PTR=RandomPTR),{DateValidation_PTR:Now(), ChargTravaux_PTR: Concatenate(Lbl_ChargTR_PTR.Text& \" - \"&Lbl_FonctionChargTR_PTR.Text), SignTravaux_PTR: Mid(JSON(Lbl_SignChargTR_PTR.Image, JSONFormat.IgnoreBinaryData),2,Len(JSON(Lbl_SignChargTR_PTR.Image, JSONFormat.IgnoreBinaryData))-2), MailChargTR: Lbl_MailChargTR_PTR.Text})\r\n        , NotifSuccess: Notify(\"Informations CHARGE DE TRAVAUX enregistrées\", NotificationType.Success, 1000)})\r\n    \r\n    )\r\n\r\n\r\n\r\n\r\n);\r\n\r\n\r\nPatchCollART;\r\nValidateScreen;\r\nNotifSuccess"
+            Text: ="VALIDER"
+            Width: =193
+            X: =281
+            Y: =1036.46
+      - Btn_home_16:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: |-
+              =Back(ScreenTransition.UnCover);
+              Reset(TextInput1_87)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Label7_17:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPTR
+            Width: =271
+            X: =497

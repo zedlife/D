@@ -1,0 +1,523 @@
+Screens:
+  ScreenBonCons_4:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =
+        UpdateContext({ ClickValidation:0})
+    Children:
+      - ButtonValider_permis_28:
+          Control: Button@0.0.45
+          Properties:
+            Align: =Align.Center
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            BasePaletteColor: =RGBA(141, 229, 250, 1)
+            BorderColor: =RGBA(0, 81, 100, 1)
+            BorderRadius: =200
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            DisplayMode: =If(CountRows(Filter(Coll_Transfert, !IsBlank(Nomprenant_BonCons))) = 0, DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Open Sans'
+            FontSize: =35
+            Height: =99
+            Icon: ="Checkmark"
+            IconStyle: ='ButtonCanvas.IconStyle'.Filled
+            Layout: ='ButtonCanvas.Layout'.IconAfter
+            OnSelect: "=UpdateContext({ClickValidation: ClickValidation + 1});\nUpdateContext({CorpMail: \"<h2> Tranfert du Bon de consignation éffectué</h2>\n  <p><b><strong>N° Bon de consignation :</strong></b>\" &PermisAtransferer& \"</p>\n   <p><b><strong>N° Permis de travail associé :</strong></b>\" & LookUp('Bon de consignation', IDPermis_BonCons= PermisAtransferer).IDPermisTravail_BonCons & \" </p>\n   <p><b><strong>Description des travaux: </strong></b>\" & LookUp('Bon de consignation', IDPermis_BonCons= PermisAtransferer).DescriptifTravaux_BonCons & \"</p>\n  <p><b><strong>Localisation: </strong></b>\" & LookUp('Bon de consignation', IDPermis_BonCons= PermisAtransferer).LieuTravaux_BonCons & \"</p>\n  <p><b><strong>Date de début des travaux: </strong></b>\" & LookUp('Bon de consignation', IDPermis_BonCons= PermisAtransferer).DateDebutTravaux_BonCons & \"</p>\n  <p><b><strong>MOC : </strong></b>\" & LookUp('Bon de consignation', IDPermis_BonCons= PermisAtransferer).Consignation & \"</p>\n  <p><b><strong>Coordinateur de consignation cédant : </strong></b>\" & LookUp(Coll_Transfert, ID=1 ).Nomcedant_BonCons & \"</p>\n  <p><b><strong>Chargé de consignation prenant : </strong></b>\" & LookUp(Coll_Transfert, ID=1 ).Nomprenant_BonCons & \"</p>\n  <p><b><strong>Signatures :</strong></b></p>\n  <table style='width:100%; border:none;'>\n    <tr>\n    <td style='text-align:center;'>\n        <p><b>CC Cédant</b></p>\n        <img src='\" & LookUp(Coll_Transfert, ID=1 ).Base64SignCedant & \"' style='width:300px;' />\n      </td>\n      <td style='text-align:center;'>\n        <p><b>CC Prenant</b></p>\n        <img src='\" & LookUp(Coll_Transfert, ID=1 ).Base64SignPrenant & \"' style='width:300px;' />\n      </td>\n    </tr>\n  </table>\"});\nIf(\n    ClickValidation < 2,\n    Notify(\n        \" Cliquer une seconde fois pour confirmer \",\n        NotificationType.Warning,\n        1000\n    )\n);\n\nIf(\n    ClickValidation = 2,\n    Office365Outlook.SendEmailV2(User().Email, \"Transfert du Bon de consignation N° \"&PermisAtransferer,CorpMail, {Cc: User().Email}\n));\n ///////////////////////////////////////////////\n /*\nIf(\n    ClickValidation = 2;\n    ForAll(\n        Coll_Transfert;\n        Patch(\n            'Bon de consignation';LookUp( 'Bon de consignation'; IDPermis_BonCons = PermisAtransferer);{ NomCedant_BonCons1: ThisRecord.Nomcedant_BonCons; NomPrenant_BonCons1: ThisRecord.Nomprenant_BonCons; SignCedant1: ThisRecord.SignCedant; SignPrenant1: ThisRecord.SignPrenant; DateTransfert_BonCons: ThisRecord.DateHeure_BonCons }\n        )  )\n)\n ;;\n\nIf(\n    ClickValidation = 2;\n    ForAll(\n        Coll_Transfert;\n        Patch(\n            'Bon de consignation';LookUp( 'Bon de consignation'; IDPermis_BonCons = PermisAtransferer);{ NomCedant_BonCons1: ThisRecord.Nomcedant_BonCons; NomPrenant_BonCons1: ThisRecord.Nomprenant_BonCons; SignCedant1: ThisRecord.SignCedant; SignPrenant1: ThisRecord.SignPrenant; DateTransfert_BonCons: ThisRecord.DateHeure_BonCons }\n        )  )\n)\n ;;\n*/\n////////////////////////////////////////////////////\nIf(\n    ClickValidation = 2,If(\n    LookUp('Bon de consignation', IDPermis_BonCons = PermisAtransferer).NomPrenant_BonCons1= Blank(),\n    ForAll(\n        Coll_Transfert,\n        Patch(\n            'Bon de consignation',LookUp( 'Bon de consignation', IDPermis_BonCons = PermisAtransferer),{ NomCedant_BonCons1: ThisRecord.Nomcedant_BonCons, NomPrenant_BonCons1: ThisRecord.Nomprenant_BonCons, SignCedant1: ThisRecord.SignCedant, SignPrenant1: ThisRecord.SignPrenant, DateTransfert_BonCons: ThisRecord.DateHeure_BonCons }\n        )  )\n,If(LookUp('Bon de consignation', IDPermis_BonCons = PermisAtransferer).NomPrenant_BonCons2 = Blank(), ForAll(\n        Coll_Transfert,\n        Patch(\n            'Bon de consignation',LookUp( 'Bon de consignation', IDPermis_BonCons = PermisAtransferer), { NomCedant_BonCons2: ThisRecord.Nomcedant_BonCons, NomPrenant_BonCons2: ThisRecord.Nomprenant_BonCons, SignCedant2: ThisRecord.SignCedant, SignPrenant2: ThisRecord.SignPrenant, DateTransfert_BonCons: ThisRecord.DateHeure_BonCons }\n        )  ),Notify(\"Quelque chose s'est mal passé\"))))\n\n ;\nIf(\n    ClickValidation = 2,\n    Notify(\n        \"Transfert de consignation effectué\",\n        NotificationType.Success\n    )\n);\nIf(\n    ClickValidation = 2,\n    \n        Refresh('Bon de consignation')\n    \n);\n\nIf(\n    ClickValidation = 2,\n    \n        Navigate(ScreenGestion_Consignation)\n    \n);\n"
+            Text: ="Valider & Enregistrer"
+            Width: =265
+            X: =495
+            Y: =1070
+      - RectQuickActionBar1_42:
+          Control: Rectangle@2.3.0
+          Group: Group2_40
+          Properties:
+            BorderColor: =RGBA(56, 96, 178, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - ButtonCanvas6_3:
+          Control: Button@0.0.45
+          Properties:
+            BasePaletteColor: =RGBA(141, 229, 250, 1)
+            BorderRadius: =12
+            FontSize: =30
+            Height: =94.47
+            OnSelect: |+
+              =UpdateContext({ShowPop3: true, ShowPopAdd: false, TmpVerif:false, TmpVerif2:false});Reset(Lbl_AjouterRef_BonCons_2);Reset(Lbl_AjouterRole_BonCons_2)
+
+
+            Text: =If(IsEmpty(Filter(Coll_Transfert, !IsBlank(Nomprenant_BonCons)))= true,"Ajouter","Modifier")
+            Width: =214
+            X: =276
+            Y: =919
+      - TextCanvas4_47:
+          Control: Text@0.0.51
+          Group: Group2_40
+          Properties:
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+      - Icon1_106:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_40
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(15, 108, 189, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - LblPermistr_39:
+          Control: Label@2.5.1
+          Group: Group2_40
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: ="BON DE CONSIGNATION"
+            Width: =271
+            X: =178
+      - Icon1_107:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_40
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(15, 108, 189, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =478
+      - Label7_41:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderThickness: =4
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =PermisAtransferer
+            Width: =271
+            X: =497
+      - Image5_42:
+          Control: Image@2.2.3
+          Group: Group2_40
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =121.46
+            Image: =R
+            Width: =150
+      - Section1_39:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(15, 108, 189, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =44.09
+            Size: =26.99
+            Text: |-
+              ="SECTION 3: TRANSFERT DE RESPONSABILITÉ"
+            Width: =768
+            Y: =90.87
+      - Btn_home_40:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: |-
+              =
+              Back(ScreenTransition.UnCover);Set(PermisAtransferer, "")
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Gallery7_1:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =726
+            Items: =Filter(Coll_Transfert, !IsBlank(Nomprenant_BonCons))
+            TemplateSize: =736
+            Width: =768
+            Y: =186
+          Children:
+            - Rectangle14_9:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Height: =299
+                  OnSelect: =Select(Parent)
+                  Width: =728
+                  X: =15
+            - Rectangle14_10:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Height: =299
+                  OnSelect: =Select(Parent)
+                  Width: =728
+                  X: =15
+                  Y: =317
+            - TextCanvas6_5:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =66
+                  Size: =35
+                  Text: ="CC Cédant"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =182
+                  X: =261
+                  Y: =18
+            - TextCanvas6_10:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =100
+                  Size: =35
+                  Text: =ThisItem.Nomprenant_BonCons
+                  Weight: ='TextCanvas.Weight'.Semibold
+                  Width: =693
+                  X: =34
+                  Y: =392
+            - TextCanvas6_11:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =100
+                  Size: =35
+                  Text: =ThisItem. Nomcedant_BonCons
+                  Weight: ='TextCanvas.Weight'.Semibold
+                  Width: =693
+                  X: =33
+                  Y: =84
+            - TextCanvas6_6:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =66
+                  Size: =35
+                  Text: ="CC Prenant"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =182
+                  X: =262
+                  Y: =317
+            - TextCanvas6_12:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =59
+                  Size: =35
+                  Text: =ThisItem.DateHeure_BonCons
+                  Weight: ='TextCanvas.Weight'.Semibold
+                  Width: =391
+                  X: =335
+                  Y: =228
+            - TextCanvas6_7:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =66
+                  Size: =35
+                  Text: ="Date et heure:"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =255
+                  X: =34
+                  Y: =221
+            - TextCanvas6_8:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =66
+                  Size: =35
+                  Text: ="Date et Heure"
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =255
+                  X: =33
+                  Y: =549
+            - TextCanvas6_13:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =49
+                  Size: =35
+                  Text: =ThisItem.DateHeure_BonCons
+                  Weight: ='TextCanvas.Weight'.Semibold
+                  Width: =426
+                  X: =317
+                  Y: =555
+      - Rectangle1_4:
+          Control: Rectangle@2.3.0
+          Group: PopUp1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(0, 0, 0, 0.7)
+            Height: =1214
+            Visible: =ShowPop3
+            Width: =761
+      - gridPop2_11:
+          Control: Rectangle@2.3.0
+          Group: PopUp1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =10
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =922
+            Visible: =ShowPop3
+            Width: =761
+            Y: =171
+      - Icon2_4:
+          Control: Classic/Icon@2.5.0
+          Group: PopUp1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(240, 98, 15, 1)
+            Height: =70
+            Icon: =Icon.Cancel
+            OnSelect: |+
+              =UpdateContext({ShowPop3: false});Reset(Lbl_AjouterRef_BonCons_2);Reset(Lbl_AjouterRole_BonCons_2)
+
+            Visible: =ShowPop3
+            Width: =102
+            X: =658
+            Y: =197
+      - ButtonCanvas1_4:
+          Control: Button@0.0.45
+          Group: PopUp1
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            BasePaletteColor: =RGBA(141, 229, 250, 1)
+            BorderRadius: =12
+            DisplayMode: =If(TmpVerif=true, If(TmpVerif2=true, DisplayMode.Edit, DisplayMode.Disabled),DisplayMode.Disabled)
+            Font: =Font.'Open Sans'
+            FontSize: =25
+            Height: =72
+            OnSelect: |
+              =
+               Patch(Coll_Transfert, LookUp(Coll_Transfert, ID =1), {Nomcedant_BonCons: Lbl_AjouterRole_BonCons_2.Text, Nomprenant_BonCons: Lbl_AjouterRef_BonCons_2.Text, DateHeure_BonCons: Now()}); UpdateContext({ShowPop3:false, TmpVerif:false, TmpVerif2:false});
+            Text: ="Valider l'entrée"
+            Visible: =ShowPop3
+            Width: =199
+            X: =279
+            Y: =1013
+      - TextCanvas7_5:
+          Control: Text@0.0.51
+          Group: PopUp1
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =66
+            Size: =35
+            Text: ="CC Cédant"
+            Visible: =ShowPop3
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =726
+            X: =13
+            Y: =285
+      - Lbl_AjouterRef_BonCons_2:
+          Control: Classic/TextInput@2.3.2
+          Group: PopUp1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =80
+            HintText: ="Nom et Prénom"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            OnSelect: =
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Visible: =ShowPop3
+            Width: =661
+            X: =45
+            Y: =647
+      - TextCanvas7_6:
+          Control: Text@0.0.51
+          Group: PopUp1
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =52
+            Size: =35
+            Text: ="CC Prenant"
+            Visible: =ShowPop3
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =469
+            X: =31
+            Y: =577
+      - Lbl_AjouterRole_BonCons_2:
+          Control: Classic/TextInput@2.3.2
+          Group: PopUp1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(9, 33, 98, 1)
+            Default: =Cedant
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Open Sans'
+            Height: =80
+            HintText: ="Nom & Prénom"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            OnSelect: =
+            PaddingBottom: =4.5
+            PaddingLeft: =10.8
+            Size: =25.19
+            Visible: =ShowPop3
+            Width: =661
+            X: =43
+            Y: =372
+      - ButtonCanvas1_5:
+          Control: Button@0.0.45
+          Group: PopUp1
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =12
+            DisplayMode: =If(IsBlank(Lbl_AjouterRole_BonCons_2.Text), DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Open Sans'
+            FontSize: =25
+            Height: =52
+            OnSelect: |-
+              =
+              UpdateContext({ShowPop4:true, TmpText: "CC Cédant"}); Reset(Lbl_Updt_Sign_5)
+            Text: ="Signer"
+            Visible: =ShowPop3
+            Width: =199
+            X: =261
+            Y: =473
+      - ButtonCanvas1_6:
+          Control: Button@0.0.45
+          Group: PopUp1
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            BasePaletteColor: =RGBA(5, 102, 178, 1)
+            BorderRadius: =12
+            DisplayMode: =If(IsBlank(Lbl_AjouterRef_BonCons_2.Text), DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Open Sans'
+            FontSize: =25
+            Height: =57
+            OnSelect: |-
+              =
+              UpdateContext({ShowPop4:true, TmpText: "CC Prenant"});Reset(Lbl_Updt_Sign_5);Coll_Transfert
+            Text: ="Signer"
+            Visible: =ShowPop3
+            Width: =199
+            X: =261
+            Y: =786
+      - Rectangle1_5:
+          Control: Rectangle@2.3.0
+          Group: PopUp2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(0, 0, 0, 0.7)
+            Height: =1214
+            Visible: =ShowPop4
+            Width: =761
+            X: =7
+            Y: =15
+      - gridPop2_14:
+          Control: Rectangle@2.3.0
+          Group: PopUp2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =10
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =922
+            Visible: =ShowPop4
+            Width: =761
+            X: =7
+            Y: =186
+      - Icon2_5:
+          Control: Classic/Icon@2.5.0
+          Group: PopUp2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(240, 98, 15, 1)
+            Height: =70
+            Icon: =Icon.Cancel
+            OnSelect: |+
+              =UpdateContext({ShowPop4: false}); Reset(Lbl_Updt_Sign_5)
+
+            Visible: =ShowPop4
+            Width: =102
+            X: =665
+            Y: =212
+      - ButtonCanvas1_7:
+          Control: Button@0.0.45
+          Group: PopUp2
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            BasePaletteColor: =RGBA(141, 229, 250, 1)
+            BorderRadius: =12
+            DisplayMode: =If(VarTest <> Lbl_Updt_Sign_5.Image, DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Open Sans'
+            FontSize: =25
+            Height: =72
+            OnSelect: |-
+              =
+              If(TmpText="CC Cédant", UpdateContext({PatchColl: Patch(Coll_Transfert, LookUp(Coll_Transfert, ID =1), {Base64SignCedant:  Mid(JSON(Lbl_Updt_Sign_5.Image, JSONFormat.IgnoreBinaryData),2,Len(JSON(Lbl_Updt_Sign_5.Image, JSONFormat.IgnoreBinaryData))-2), SignCedant: Lbl_Updt_Sign_5.Image}), TmpVerif:true, ShowPop4:false}), TmpText="CC Prenant", UpdateContext({PatchColl: Patch(Coll_Transfert, LookUp(Coll_Transfert, ID =1), { Base64SignPrenant:  Mid(JSON(Lbl_Updt_Sign_5.Image, JSONFormat.IgnoreBinaryData),2,Len(JSON(Lbl_Updt_Sign_5.Image, JSONFormat.IgnoreBinaryData))-2), SignPrenant: Lbl_Updt_Sign_5.Image}), ShowPop4:false,  TmpVerif2:true}));
+
+              PatchColl;
+            Text: ="Valider "
+            Visible: =ShowPop4
+            Width: =199
+            X: =261
+            Y: =998
+      - TextCanvas7_7:
+          Control: Text@0.0.51
+          Group: PopUp2
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(9, 33, 98, 1)
+            Height: =66
+            Size: =35
+            Text: =TmpText
+            Visible: =ShowPop4
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =726
+            X: =41
+            Y: =321
+      - Lbl_Updt_Sign_5:
+          Control: PenInput@2.3.0
+          Group: PopUp2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =482.24
+            OnSelect: |-
+              =UpdateContext({VarTest: Lbl_Updt_Sign_5.Image})
+            Size: =1.8
+            Visible: =ShowPop4
+            Width: =692
+            X: =37
+            Y: =441

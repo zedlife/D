@@ -1,0 +1,560 @@
+Screens:
+  ScreenART_1:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =Coll_ART_EtpTR;
+        If(CountRows(Coll_ART_EtpTR)<2,UpdateContext({ShowPopAdd: true}));
+        Collection_ART;
+        Coll_tp_En_HTML
+    Children:
+      - RectQuickActionBar1_10:
+          Control: Rectangle@2.3.0
+          Group: Group2_7
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+            Y: =20
+      - TextCanvas4_10:
+          Control: Text@0.0.51
+          Group: Group2_7
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90.87
+            Size: =12.6
+            Text: =
+            Width: =497
+            Y: =20
+      - Icon1_26:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_7
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+            Y: =20
+      - LblPermistr_10:
+          Control: Label@2.5.1
+          Group: Group2_7
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Analyse des Risques à la Tache"
+            Width: =352
+            X: =150
+            Y: =20
+      - Icon1_27:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_7
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(54, 176, 75, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =0
+            X: =513
+            Y: =20
+      - Image5_10:
+          Control: Image@2.2.3
+          Group: Group2_7
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            Height: =115.16
+            Image: =R
+            Width: =164
+            Y: =20
+      - Label7_3:
+          Control: Label@2.5.1
+          Group: Group2_7
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderThickness: =6
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90.87
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisART
+            Width: =266
+            X: =502
+            Y: =20
+      - Gallery4:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            BorderColor: =RGBA(54, 176, 75, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =3
+            Height: =913.2
+            Items: =Filter(Coll_ART_EtpTR, !IsBlank(EtpTR))
+            Selectable: =false
+            ShowNavigation: =true
+            TemplatePadding: =4.5
+            TemplateSize: =839.43
+            Width: =747
+            X: =9
+            Y: =177
+          Children:
+            - Rectangle3:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(54, 176, 75, 1)
+                  BorderThickness: =2
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Height: =820.53
+                  Width: =698
+                  X: =13
+            - Clear_Etp:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Color: =RGBA(0, 18, 107, 1)
+                  Height: =55.78
+                  Icon: =Icon.CancelBadge
+                  OnSelect: |+
+                    =Remove(Coll_ART_EtpTR, LookUp(Filter(Coll_ART_EtpTR, !IsBlank(EtpTR)), Tmp_ID_Session = CountRows(Filter(Coll_ART_EtpTR, !IsBlank(EtpTR)))));
+                    Patch(Coll_ART_EtpTR, LookUp(Coll_ART_EtpTR, Tmp_ID_Session = CountRows(Coll_ART_EtpTR)+1), {Tmp_ID_Session: CountRows(Coll_ART_EtpTR) });
+                    If(CountRows(Coll_ART_EtpTR)= 1, UpdateContext({ShowPopAdd: true}))
+                  Tooltip: ="Supprimer une etape"
+                  Visible: =If(ThisItem.Tmp_ID_Session = CountRows(Coll_ART_EtpTR)- 1, true, false)
+                  Width: =86
+                  X: =574
+                  Y: =749.46
+            - TextInputCanvas6:
+                Control: TextInput@0.0.54
+                Properties:
+                  Align: =Align.Left
+                  Appearance: ='TextInputCanvas.Appearance'.FilledDarker
+                  BorderRadius: =15
+                  DisplayMode: =DisplayMode.View
+                  Font: =Font.'Open Sans'
+                  FontSize: =30
+                  Height: =161.95
+                  Mode: ='TextInputCanvas.Mode'.Multiline
+                  Placeholder: ="Etape de travail"
+                  Value: =ThisItem.EtpTR
+                  Width: =651
+                  X: =35
+                  Y: =64.78
+            - TextCanvas8:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =54.88
+                  Size: =35.99
+                  Text: ="Etape de travail "&ThisItem.Tmp_ID_Session&" :"
+                  Width: =386
+                  X: =139
+            - TextCanvas8_1:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =57.58
+                  Size: =35.99
+                  Text: ="Risques identifiés:"
+                  Width: =410
+                  X: =139
+                  Y: =232.12
+            - TextInputCanvas6_1:
+                Control: TextInput@0.0.54
+                Properties:
+                  Align: =ThisItem.Rsk_Etp_ART
+                  Appearance: ='TextInputCanvas.Appearance'.FilledDarker
+                  BorderRadius: =15
+                  DisplayMode: =DisplayMode.View
+                  Font: =Font.'Open Sans'
+                  FontSize: =30
+                  Height: =202.43
+                  Mode: ='TextInputCanvas.Mode'.Multiline
+                  Value: =ThisItem.Rsk_Etp_ART
+                  Width: =651
+                  X: =35
+                  Y: =289.71
+            - TextCanvas8_2:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =107.07
+                  Size: =35.99
+                  Text: ="Moyen de prévention:"
+                  Width: =220
+                  X: =35
+                  Y: =526.33
+            - TextInputCanvas6_2:
+                Control: TextInput@0.0.54
+                Properties:
+                  Align: =ThisItem.MoyPrev_Etp_ART
+                  Appearance: ='TextInputCanvas.Appearance'.FilledDarker
+                  BorderRadius: =15
+                  DisplayMode: =DisplayMode.View
+                  Font: =Font.'Open Sans'
+                  FontSize: =30
+                  Height: =193.44
+                  Mode: ='TextInputCanvas.Mode'.Multiline
+                  Value: =ThisItem.MoyPrev_Etp_ART
+                  Width: =395
+                  X: =278
+                  Y: =510.13
+            - TextCanvas8_3:
+                Control: Text@0.0.51
+                Properties:
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =58.48
+                  Size: =35.99
+                  Text: ="Responsable:"
+                  Width: =290
+                  X: =25
+                  Y: =690.98
+            - TextInputCanvas6_3:
+                Control: TextInput@0.0.54
+                Properties:
+                  Align: =ThisItem.MoyPrev_Etp_ART
+                  Appearance: ='TextInputCanvas.Appearance'.FilledDarker
+                  BorderRadius: =15
+                  DisplayMode: =DisplayMode.View
+                  Font: =Font.'Open Sans'
+                  FontSize: =30
+                  Height: =65
+                  Mode: ='TextInputCanvas.Mode'.Multiline
+                  Value: =ThisItem.Resp_Etp_ART
+                  Width: =385
+                  X: =25
+                  Y: =737
+      - Section2:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(54, 176, 75, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =62.08
+            Size: =22.49
+            Text: |-
+              ="SECTION 2: IDENTIFICATION DES RISQUES ET MOYENS DE PREVENTION"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =768
+            Y: =108
+      - Btn_home_3:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(ScreenART, ScreenTransition.Fade)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_28:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            DisplayMode: =If(ShowPopAdd=false,DisplayMode.Edit,DisplayMode.Disabled)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: "=\r\n\r\nClearCollect(Coll_Filtr_Etp, Filter(Coll_ART_EtpTR, !IsBlank(EtpTR)));\r\nSet(\r\n    ETPx,\r\n    Concat(\r\n        Coll_Filtr_Etp,\r\n        \r\n        \"• \" & Tmp_ID_Session & \" – \" & EtpTR & Char(10) &\r\n        \"   \" & \"Risque : \" & Rsk_Etp_ART & Char(10) &\r\n        \"   \" & \"Prévention : \" & MoyPrev_Etp_ART & Char(10) &\r\n        \"   \" & \"Responsable : \" & Resp_Etp_ART &\r\n        Char(10) & Char(10),   // Double saut de ligne comme ETP_Html met <br/><br/>\r\n        \r\n        \"\"\r\n    )\r\n);\r\nSet(\r\n  ETP_Html,\r\n  \"<p><strong><span style='text-decoration: underline;'>Étapes de travail</span> :</strong></p>\" &\r\n  \"<ul>\" &\r\n    Concat(\r\n      Coll_Filtr_Etp,\r\n      \"<li><strong>\" & Tmp_ID_Session & \" – \" & EtpTR & \"</strong><br/>\" & \"<p STYLE='padding:0 0 0 20px;'><strong>\"&\"<span style='text-decoration: underline;'>\"&\r\n      \"Risque\"& \"</span>\"& \": </strong>\" & Rsk_Etp_ART & \"<br/>\" &\"<strong>\"&\"<span style='text-decoration: underline;'>\"&\r\n      \"Prévention\"& \"</span>\" & \": </strong>\" &  MoyPrev_Etp_ART & \"<br/>\" & \"<strong>\"& \"<span style='text-decoration: underline;'>\"&\r\n      \"Responsable \" & \"</span>\"& \": </strong>\" & Resp_Etp_ART & \"</p></li>\"& \"<br/><br/>\",\r\n      \"\"\r\n    ) &\r\n  \"</ul>\"\r\n);\r\n    Patch(Collection_ART, LookUp(Collection_ART, IDPermis_ART = RandomPermisART), {EtpTravail_ART: ETPx});\r\n\r\n    Navigate(ScreenART_2, ScreenTransition.Cover);\r\n"
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - ButtonCanvas6:
+          Control: Button@0.0.45
+          Properties:
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =12
+            FontSize: =30
+            Height: =94.47
+            OnSelect: |-
+              =UpdateContext({ShowPop3: true, ShowPopAdd: false});
+
+
+              Reset(Updt_Etp_travail);
+              Reset( Updt_Moyen_prevention);
+              Reset(Updt_Rsk_identifier);
+              Reset( Updt_Responsable_etp)
+            Text: ="Ajouter une etape"
+            Width: =214
+            X: =261
+            Y: =1017.57
+      - Rectangle1:
+          Control: Rectangle@2.3.0
+          Group: Group2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(0, 0, 0, 0.7)
+            Height: =1140.83
+            Visible: =ShowPop3
+            Width: =761
+            X: =6
+            Y: =80.07
+      - TextCanvas1:
+          Control: Text@0.0.51
+          Group: Group2
+          Properties:
+            Font: =Font.'Lato Black'
+            FontColor: =RGBA(255, 255, 255, 1)
+            FontUnderline: =true
+            Height: =78.27
+            Size: =26.99
+            Text: ="Etape de travail:"
+            Visible: =ShowPop3
+            Width: =296
+            X: =230
+            Y: =103.47
+      - TextCanvas1_1:
+          Control: Text@0.0.51
+          Group: Group2
+          Properties:
+            Font: =Font.'Lato Black'
+            FontColor: =RGBA(255, 255, 255, 1)
+            FontUnderline: =true
+            Height: =76.48
+            Size: =26.99
+            Text: ="Risques identifiés:"
+            Visible: =ShowPop3
+            Width: =281
+            X: =221
+            Y: =366.18
+      - TextCanvas1_2:
+          Control: Text@0.0.51
+          Group: Group2
+          Properties:
+            Font: =Font.'Lato Black'
+            FontColor: =RGBA(255, 255, 255, 1)
+            FontUnderline: =true
+            Height: =76.48
+            Size: =26.99
+            Text: ="Moyen de prévention:"
+            Visible: =ShowPop3
+            Width: =338
+            X: =195
+            Y: =642.39
+      - TextCanvas1_3:
+          Control: Text@0.0.51
+          Group: Group2
+          Properties:
+            Font: =Font.'Lato Black'
+            FontColor: =RGBA(255, 255, 255, 1)
+            FontUnderline: =true
+            Height: =52.18
+            Size: =26.99
+            Text: ="Responsable:"
+            Visible: =ShowPop3
+            Width: =188
+            X: =261
+            Y: =862.82
+      - Updt_Etp_travail:
+          Control: TextInput@0.0.54
+          Group: Group2
+          Properties:
+            Align: =Align.Center
+            Appearance: ='TextInputCanvas.Appearance'.FilledLighter
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =15
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(0, 0, 0, 1)
+            FontSize: =22
+            FontWeight: =FontWeight.Semibold
+            Height: =189.84
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Renseignez une étape de travail ✏️"
+            Required: =true
+            Visible: =ShowPop3
+            Width: =683
+            X: =38
+            Y: =161.05
+      - Updt_Rsk_identifier:
+          Control: TextInput@0.0.54
+          Group: Group2
+          Properties:
+            Align: =Align.Center
+            Appearance: ='TextInputCanvas.Appearance'.FilledLighter
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =15
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(0, 0, 0, 1)
+            FontSize: =22
+            FontWeight: =FontWeight.Semibold
+            Height: =209.63
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Renseignez les risques identifiés pour cette étape✏️"
+            Required: =true
+            Value: =
+            Visible: =ShowPop3
+            Width: =683
+            X: =36
+            Y: =424.66
+      - Updt_Moyen_prevention:
+          Control: TextInput@0.0.54
+          Group: Group2
+          Properties:
+            Align: =Align.Center
+            Appearance: ='TextInputCanvas.Appearance'.FilledLighter
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =15
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(0, 0, 0, 1)
+            FontSize: =22
+            FontWeight: =FontWeight.Semibold
+            Height: =155.65
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Quels moyens de prévention✏️"
+            Required: =true
+            Visible: =ShowPop3
+            Width: =683
+            X: =36
+            Y: =692.77
+      - Updt_Responsable_etp:
+          Control: TextInput@0.0.54
+          Group: Group2
+          Properties:
+            Align: =Align.Center
+            Appearance: ='TextInputCanvas.Appearance'.FilledLighter
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =12
+            Font: =Font.'Open Sans'
+            FontColor: =RGBA(0, 0, 0, 1)
+            FontSize: =22
+            FontWeight: =FontWeight.Semibold
+            Height: =67.48
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Responsable✏️"
+            Required: =true
+            Visible: =ShowPop3
+            Width: =683
+            X: =40
+            Y: =917.7
+      - Icon2:
+          Control: Classic/Icon@2.5.0
+          Group: Group2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(240, 98, 15, 1)
+            Height: =86.37
+            Icon: =Icon.Cancel
+            OnSelect: |-
+              =UpdateContext({ShowPop3: false});
+
+              If(CountRows(Coll_ART_EtpTR)= 1, UpdateContext({ShowPopAdd: true}))
+            Visible: =ShowPop3
+            Width: =80
+            X: =687
+            Y: =66.58
+      - ButtonCanvas1:
+          Control: Button@0.0.45
+          Group: Group2
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            BasePaletteColor: =RGBA(8, 222, 8, 1)
+            BorderRadius: =12
+            Font: =Font.'Open Sans'
+            FontSize: =25
+            Height: =92.67
+            OnSelect: |-
+              =If(
+                  IsBlank(Updt_Etp_travail.Value),
+                  Notify(
+                      "Veuillez remplir une etape de travail",
+                      NotificationType.Error
+                  ),
+                  IsBlank(Updt_Rsk_identifier.Value),
+                  Notify(
+                      "Veuillez remplir les risques identifiés",
+                      NotificationType.Error
+                  ),
+                  IsBlank(Updt_Moyen_prevention.Value),
+                  Notify(
+                      "Veuillez remplir les Moyens de prevention",
+                      NotificationType.Error
+                  ),
+                  IsBlank(Updt_Responsable_etp.Value),
+                  Notify(
+                      "Veuillez remplir leRresponsable de l'étape",
+                      NotificationType.Error
+                  ),
+                  CountRows(
+                      Filter(
+                          Coll_ART_EtpTR,
+                          IsBlank(EtpTR)
+                      )
+                  ) > 1,
+                  Notify(
+                      "Une erreur s'est produite veuillez fermer l'APP",
+                      NotificationType.Error
+                  ),
+                  UpdateContext(
+                      {
+                          PatchIT: Patch(
+                              Coll_ART_EtpTR,
+                              LookUp(
+                                  Coll_ART_EtpTR,
+                                  Tmp_ID_Session = CountRows(Coll_ART_EtpTR)
+                              ),
+                              {
+                                  EtpTR: Updt_Etp_travail.Value,
+                                  Rsk_Etp_ART: Updt_Rsk_identifier.Value,
+                                  MoyPrev_Etp_ART: Updt_Moyen_prevention.Value,
+                                  Resp_Etp_ART: Updt_Responsable_etp.Value
+                              }
+                          ),
+                          Col: Collect(
+                              Coll_ART_EtpTR,
+                              {
+                                  Tmp_ID_Session: CountRows(Coll_ART_EtpTR) + 1,
+                                  EtpTR: "",
+                                  Rsk_Etp_ART: "",
+                                  MoyPrev_Etp_ART: "",
+                                  Resp_Etp_ART: ""
+                              }
+                          ),
+                          ShowPop3: false,
+                          ShowPopAdd:false
+                      }
+                  )
+              );
+
+
+
+              PatchIT;
+              Col
+            Text: ="Valider l'entrée"
+            Visible: =ShowPop3
+            Width: =278
+            X: =230
+            Y: =1052.66
+      - Lbl_Add_Etp:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            BorderColor: =RGBA(79, 90, 94, 1)
+            BorderRadius: =2
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =4
+            Height: =428.26
+            Size: =35.99
+            Text: ="Veuillez ajouter une étape pour continuer"
+            VerticalAlign: =VerticalAlign.Middle
+            Visible: =ShowPopAdd
+            Weight: ='TextCanvas.Weight'.Semibold
+            Width: =479
+            X: =129
+            Y: =274.41

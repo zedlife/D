@@ -1,0 +1,388 @@
+Screens:
+  ScreenLevage_2:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |+
+        =Collection_ART;
+        UpdateContext({Charg_ART: "COMILOG"});
+        Charg_ART; UpdateContext({ClickBackToHome: 0})
+
+    Children:
+      - RectQuickActionBar1_21:
+          Control: Rectangle@2.3.0
+          Group: Group2_19
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            BorderThickness: =6
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90.87
+      - Icon1_18:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_19
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Color: =RGBA(255, 191, 0, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =129
+      - TextCanvas4_26:
+          Control: Text@0.0.51
+          Group: Group2_19
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =2
+            Height: =90
+            Size: =12.6
+            Text: =
+            Width: =337
+            X: =150
+      - LblPermistr_18:
+          Control: Label@2.5.1
+          Group: Group2_19
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(255, 191, 0, 1)
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =22.49
+            Text: ="Permis de Levage Critique"
+            Width: =337
+            X: =150
+      - Icon1_19:
+          Control: Classic/Icon@2.5.0
+          Group: Group2_19
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 191, 0, 1)
+            Height: =90.87
+            Icon: =Icon.VerticalLine
+            Width: =35
+            X: =465
+      - Label7_8:
+          Control: Label@2.5.1
+          Group: Group2_19
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(255, 191, 0, 1)
+            BorderThickness: =2
+            Color: =RGBA(215, 58, 60, 1)
+            FocusedBorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =90
+            PaddingBottom: =4.5
+            PaddingLeft: =4.5
+            PaddingRight: =2.81
+            PaddingTop: =2.81
+            Size: =17.99
+            Text: =RandomPermisLevage
+            Width: =281
+            X: =487
+      - Image5_21:
+          Control: Image@2.2.3
+          Group: Group2_19
+          Properties:
+            BorderColor: =RGBA(255, 191, 0, 1)
+            Height: =115.16
+            Image: =R
+            Width: =150
+            Y: =15
+      - Section1_11:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            Fill: =RGBA(255, 191, 0, 1)
+            FontColor: =RGBA(255, 255, 255, 1)
+            Height: =53
+            Size: =26.99
+            Text: |-
+              ="SECTION 2: DETAIL DU LEVAGE"
+            Width: =767
+            Y: =90.87
+      - Btn_home_19:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.BackArrow
+            OnSelect: =Navigate(ScreenLevage, ScreenTransition.Fade)
+            Width: =97
+            X: =6
+            Y: =1085.05
+      - Icon1_51:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =85.47
+            Icon: =Icon.NextArrow
+            OnSelect: |-
+              =
+
+
+              Patch(Collection_Levage, LookUp(Collection_Levage, IDPermis_Levage= RandomPermisLevage), {PoidsCharge_Levage:TextInputPoidsCharge.Text, PoidsAccessoires_Levage: TextInputPoidsAccessoires.Text, PoidsTotal_Levage: TextInputTotal.Text, DimCharge_Levage: Concatenate("Longueur: "&TextInput_Longueur.Text&" m ; Largeur: "&TextInputLargeur.Text&" m ; Hauteur: "&TextInputHauteur.Text&" m"), DistanceDeplacement_Levage: Concatenate("Hauteur de levage: "&TextInputHauteurLV.Text&" m ; Rayon de levage: "&TextInputRayonLV.Text&" m ") })
+
+
+              ;Navigate(ScreenLevage_3)
+            Width: =104
+            X: =652
+            Y: =1085.05
+      - Container2:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            Height: =927
+            Width: =768
+            Y: =143
+          Children:
+            - Rectangle2_1:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Height: =495
+                  Width: =768
+                  Y: =172
+            - Rectangle2_3:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Height: =181
+                  Width: =768
+                  Y: =326
+            - Rectangle2_2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Height: =94
+                  Width: =768
+                  Y: =232
+            - Rectangle2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =168
+                  Width: =768
+                  Y: =4
+            - TextCanvas2:
+                Control: Text@0.0.51
+                Properties:
+                  Align: ='TextCanvas.Align'.Center
+                  Fill: =RGBA(180, 214, 250, 1)
+                  Height: =52
+                  Size: =35
+                  Text: ="Dimenssions de la charge"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =768
+                  Y: =4
+            - TextInput_Longueur:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =67
+                  HintText: ="✏️Longueur (m)"
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =23
+                  Width: =254
+                  X: =15
+                  Y: =70
+            - TextInputLargeur:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =67
+                  HintText: ="✏️Largeur (m)"
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =23
+                  Width: =233
+                  X: =287
+                  Y: =70
+            - TextInputHauteur:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =67
+                  HintText: ="✏️Hauteur (m)"
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =23
+                  Width: =227
+                  X: =529
+                  Y: =70
+            - TextCanvas2_2:
+                Control: Text@0.0.51
+                Properties:
+                  Align: ='TextCanvas.Align'.Center
+                  Fill: =RGBA(180, 214, 250, 1)
+                  Height: =67
+                  Size: =35
+                  Text: ="Poids"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =768
+                  Y: =172
+            - TextInputPoidsCharge:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =57
+                  HintText: ="✏️"
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =23
+                  Width: =125
+                  X: =536
+                  Y: =250
+            - TextInputPoidsAccessoires:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =93
+                  HintText: ="✏️"
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =23
+                  Width: =125
+                  X: =536
+                  Y: =370
+            - TextInputTotal:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =Value(TextInputPoidsCharge.Text)+ Value(TextInputPoidsAccessoires.Text)
+                  DisplayMode: =DisplayMode.View
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =60
+                  HintText: =
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =28
+                  Width: =125
+                  X: =536
+                  Y: =559
+            - Lbl:
+                Control: Text@0.0.51
+                Properties:
+                  Font: =Font.'Open Sans'
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =60
+                  Size: =40
+                  Text: ="A. Poids de la charge (t)"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Semibold
+                  Width: =501
+                  X: =35
+                  Y: =247
+            - Lbl_1:
+                Control: Text@0.0.51
+                Properties:
+                  Font: =Font.'Open Sans'
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =130
+                  Size: =40
+                  Text: ="B. Poids des accéssoires de levage (t)"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Semibold
+                  Width: =476
+                  X: =28
+                  Y: =354
+            - Lbl_2:
+                Control: Text@0.0.51
+                Properties:
+                  Font: =Font.'Open Sans'
+                  FontColor: =RGBA(9, 33, 98, 1)
+                  Height: =60
+                  Size: =40
+                  Text: ="Poids total à lever A+B (t)"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Semibold
+                  Width: =501
+                  X: =28
+                  Y: =559
+            - Rectangle2_4:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderThickness: =1
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =255
+                  Width: =768
+                  Y: =667
+            - TextCanvas2_12:
+                Control: Text@0.0.51
+                Properties:
+                  Align: ='TextCanvas.Align'.Center
+                  Fill: =RGBA(180, 214, 250, 1)
+                  Height: =52
+                  Size: =35
+                  Text: ="Distances de déplacement"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Weight: ='TextCanvas.Weight'.Bold
+                  Width: =768
+                  Y: =667
+            - TextInputHauteurLV:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =80
+                  HintText: ="✏️Hauteur de levage (m)"
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =23
+                  Width: =403
+                  X: =183
+                  Y: =733
+            - TextInputRayonLV:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Default: =
+                  Font: =Font.'Open Sans'
+                  Format: =TextFormat.Number
+                  Height: =80
+                  HintText: ="✏️Rayon de levage (m)"
+                  HoverBorderColor: =RGBA(0, 18, 107, 1)
+                  HoverFill: =RGBA(186, 202, 226, 1)
+                  Size: =23
+                  Width: =404
+                  X: =182
+                  Y: =830
